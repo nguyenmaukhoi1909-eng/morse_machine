@@ -1,0 +1,1125 @@
+TimeQuest Timing Analyzer report for morse_machine
+Sat May 30 07:05:26 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'clk'
+ 12. Slow Model Hold: 'clk'
+ 13. Slow Model Minimum Pulse Width: 'clk'
+ 14. Setup Times
+ 15. Hold Times
+ 16. Clock to Output Times
+ 17. Minimum Clock to Output Times
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Setup: 'clk'
+ 24. Fast Model Hold: 'clk'
+ 25. Fast Model Minimum Pulse Width: 'clk'
+ 26. Setup Times
+ 27. Hold Times
+ 28. Clock to Output Times
+ 29. Minimum Clock to Output Times
+ 30. Multicorner Timing Analysis Summary
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Setup Transfers
+ 36. Hold Transfers
+ 37. Report TCCS
+ 38. Report RSKM
+ 39. Unconstrained Paths
+ 40. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; morse_machine                                                     ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 246.91 MHz ; 246.91 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -3.050 ; -138.706      ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.391 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.380 ; -56.380               ;
++-------+--------+-----------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk'                                                                                                                                                                      ;
++--------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                             ; To Node                                               ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; -3.050 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 4.085      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.032 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 4.068      ;
+; -3.001 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 4.036      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.983 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 4.019      ;
+; -2.925 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 3.960      ;
+; -2.908 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 3.943      ;
+; -2.908 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.907 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.943      ;
+; -2.899 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 3.934      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.890 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.926      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.881 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.917      ;
+; -2.873 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 3.908      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[26] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[30] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[32] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[34] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[36] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[38] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[27] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[31] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[33] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[35] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[37] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[39] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.869 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.905      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[5]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[7]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[9]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[6]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[8]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[16] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[18] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.859 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 3.895      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.855 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.891      ;
+; -2.852 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 3.887      ;
+; -2.851 ; left_shift_register:u_shift|letter_morse_code_reg[11] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; -0.001     ; 3.886      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.834 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 3.870      ;
+; -2.833 ; left_shift_register:u_shift|letter_morse_code_reg[11] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 3.869      ;
++--------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk'                                                                                                                                                                      ;
++-------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                             ; To Node                                               ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.391 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; fsm:u_fsm|current_state.LETTER_OFF                    ; fsm:u_fsm|current_state.LETTER_OFF                    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; fsm:u_fsm|current_state.SPACE_OFF                     ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.657      ;
+; 0.522 ; left_shift_register:u_shift|space_morse_code_reg[6]   ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.788      ;
+; 0.542 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|letter_morse_code_reg[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.808      ;
+; 0.574 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.840      ;
+; 0.633 ; left_shift_register:u_shift|letter_morse_code_reg[37] ; left_shift_register:u_shift|letter_morse_code_reg[39] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.899      ;
+; 0.654 ; left_shift_register:u_shift|letter_morse_code_reg[17] ; left_shift_register:u_shift|letter_morse_code_reg[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.920      ;
+; 0.657 ; left_shift_register:u_shift|space_morse_code_reg[8]   ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.923      ;
+; 0.665 ; left_shift_register:u_shift|space_morse_code_reg[2]   ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.931      ;
+; 0.666 ; left_shift_register:u_shift|letter_morse_code_reg[6]  ; left_shift_register:u_shift|letter_morse_code_reg[8]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.932      ;
+; 0.669 ; left_shift_register:u_shift|letter_morse_code_reg[31] ; left_shift_register:u_shift|letter_morse_code_reg[33] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.935      ;
+; 0.670 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|letter_morse_code_reg[37] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.936      ;
+; 0.671 ; left_shift_register:u_shift|space_morse_code_reg[4]   ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.937      ;
+; 0.682 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.948      ;
+; 0.682 ; left_shift_register:u_shift|space_morse_code_reg[12]  ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.948      ;
+; 0.783 ; left_shift_register:u_shift|space_morse_code_reg[10]  ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.049      ;
+; 0.784 ; left_shift_register:u_shift|space_morse_code_reg[0]   ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.050      ;
+; 0.796 ; fsm:u_fsm|current_state.LETTER_OFF                    ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.062      ;
+; 0.801 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|letter_morse_code_reg[38] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.067      ;
+; 0.835 ; left_shift_register:u_shift|letter_morse_code_reg[5]  ; left_shift_register:u_shift|letter_morse_code_reg[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.101      ;
+; 0.842 ; left_shift_register:u_shift|letter_morse_code_reg[9]  ; left_shift_register:u_shift|letter_morse_code_reg[11] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.108      ;
+; 0.842 ; left_shift_register:u_shift|letter_morse_code_reg[33] ; left_shift_register:u_shift|letter_morse_code_reg[35] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.108      ;
+; 0.846 ; left_shift_register:u_shift|letter_morse_code_reg[8]  ; left_shift_register:u_shift|letter_morse_code_reg[10] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.112      ;
+; 0.848 ; fsm:u_fsm|current_state.IDLE                          ; fsm:u_fsm|current_state.LETTER_ON                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.114      ;
+; 0.849 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.115      ;
+; 0.852 ; left_shift_register:u_shift|letter_morse_code_reg[10] ; left_shift_register:u_shift|letter_morse_code_reg[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.118      ;
+; 0.858 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.124      ;
+; 0.859 ; left_shift_register:u_shift|letter_morse_code_reg[30] ; left_shift_register:u_shift|letter_morse_code_reg[32] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.125      ;
+; 0.859 ; left_shift_register:u_shift|letter_morse_code_reg[34] ; left_shift_register:u_shift|letter_morse_code_reg[36] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.125      ;
+; 0.860 ; fsm:u_fsm|current_state.SPACE_OFF                     ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.126      ;
+; 0.862 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[0]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.128      ;
+; 0.863 ; half_second_counter:u_counter|count_reg[3]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.129      ;
+; 0.865 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|letter_morse_code_reg[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.131      ;
+; 0.867 ; left_shift_register:u_shift|letter_morse_code_reg[18] ; left_shift_register:u_shift|letter_morse_code_reg[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.133      ;
+; 0.873 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.139      ;
+; 0.881 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.147      ;
+; 0.897 ; fsm:u_fsm|current_state.LETTER_ON                     ; fsm:u_fsm|current_state.LETTER_OFF                    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.163      ;
+; 0.949 ; left_shift_register:u_shift|letter_morse_code_reg[29] ; left_shift_register:u_shift|letter_morse_code_reg[31] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.215      ;
+; 0.978 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.244      ;
+; 0.984 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|letter_morse_code_reg[34] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.250      ;
+; 0.993 ; left_shift_register:u_shift|letter_morse_code_reg[13] ; left_shift_register:u_shift|letter_morse_code_reg[15] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.259      ;
+; 0.998 ; left_shift_register:u_shift|space_morse_code_reg[14]  ; fsm:u_fsm|current_state.LETTER_OFF                    ; clk          ; clk         ; 0.000        ; 0.001      ; 1.265      ;
+; 0.998 ; start_i_1d                                            ; fsm:u_fsm|current_state.LETTER_ON                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.264      ;
+; 1.013 ; left_shift_register:u_shift|letter_morse_code_reg[12] ; left_shift_register:u_shift|letter_morse_code_reg[14] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.279      ;
+; 1.019 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|letter_morse_code_reg[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.285      ;
+; 1.066 ; half_second_counter:u_counter|count_reg[5]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.332      ;
+; 1.068 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[18] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.333      ;
+; 1.068 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[19] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.333      ;
+; 1.069 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[6]  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.334      ;
+; 1.073 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[7]  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.338      ;
+; 1.082 ; left_shift_register:u_shift|letter_morse_code_reg[22] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.347      ;
+; 1.083 ; half_second_counter:u_counter|count_reg[4]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.349      ;
+; 1.084 ; left_shift_register:u_shift|letter_morse_code_reg[11] ; left_shift_register:u_shift|letter_morse_code_reg[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.350      ;
+; 1.088 ; left_shift_register:u_shift|letter_morse_code_reg[14] ; left_shift_register:u_shift|letter_morse_code_reg[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.354      ;
+; 1.101 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[30] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.366      ;
+; 1.102 ; left_shift_register:u_shift|letter_morse_code_reg[15] ; left_shift_register:u_shift|letter_morse_code_reg[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.368      ;
+; 1.102 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[35] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.367      ;
+; 1.102 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[34] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.367      ;
+; 1.105 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[39] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.370      ;
+; 1.109 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[38] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.374      ;
+; 1.128 ; left_shift_register:u_shift|letter_morse_code_reg[19] ; left_shift_register:u_shift|letter_morse_code_reg[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.394      ;
+; 1.189 ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.455      ;
+; 1.196 ; half_second_counter:u_counter|count_reg[5]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.462      ;
+; 1.219 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.485      ;
+; 1.231 ; left_shift_register:u_shift|letter_morse_code_reg[28] ; left_shift_register:u_shift|letter_morse_code_reg[30] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.497      ;
+; 1.241 ; fsm:u_fsm|current_state.IDLE                          ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.507      ;
+; 1.243 ; half_second_counter:u_counter|count_reg[1]            ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.509      ;
+; 1.248 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.514      ;
+; 1.249 ; half_second_counter:u_counter|count_reg[3]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.515      ;
+; 1.251 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.517      ;
+; 1.259 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.525      ;
+; 1.260 ; fsm:u_fsm|current_state.LETTER_ON                     ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.525      ;
+; 1.278 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[11] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.543      ;
+; 1.280 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[22] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.545      ;
+; 1.282 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[10] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.547      ;
+; 1.319 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.585      ;
+; 1.319 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.585      ;
+; 1.320 ; left_shift_register:u_shift|letter_morse_code_reg[16] ; left_shift_register:u_shift|letter_morse_code_reg[18] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.586      ;
+; 1.324 ; half_second_counter:u_counter|count_reg[4]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.590      ;
+; 1.356 ; half_second_counter:u_counter|count_reg[4]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.622      ;
+; 1.357 ; start_i_1d                                            ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.623      ;
+; 1.358 ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; left_shift_register:u_shift|letter_morse_code_reg[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.624      ;
+; 1.360 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 0.000        ; -0.001     ; 1.625      ;
+; 1.360 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.625      ;
+; 1.362 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.627      ;
+; 1.362 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 0.000        ; -0.001     ; 1.627      ;
+; 1.366 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 0.000        ; -0.001     ; 1.631      ;
+; 1.373 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[27] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.638      ;
+; 1.375 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[26] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.640      ;
+; 1.382 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[31] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.647      ;
+; 1.390 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.656      ;
+; 1.391 ; start_i_1d                                            ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.657      ;
+; 1.415 ; half_second_counter:u_counter|count_reg[2]            ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.681      ;
+; 1.423 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[15] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.688      ;
+; 1.430 ; fsm:u_fsm|current_state.LETTER_ON                     ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.696      ;
+; 1.437 ; half_second_counter:u_counter|count_reg[5]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.703      ;
+; 1.440 ; fsm:u_fsm|current_state.LETTER_ON                     ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.706      ;
+; 1.478 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[9]  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.743      ;
+; 1.478 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[13] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.743      ;
++-------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk'                                                                                                  ;
++--------+--------------+----------------+------------------+-------+------------+-------------------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                                ;
++--------+--------------+----------------+------------------+-------+------------+-------------------------------------------------------+
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; clk   ; Rise       ; clk                                                   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.IDLE                          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.IDLE                          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_OFF                    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_OFF                    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_ON                     ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_ON                     ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.SPACE_OFF                     ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.SPACE_OFF                     ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[0]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[0]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[1]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[1]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[2]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[2]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[3]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[3]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[4]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[4]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[5]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[5]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[16] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[16] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[17] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[17] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[18] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[18] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[19] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[19] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[20] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[20] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[21] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[21] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[22] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[22] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[23] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[23] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[24] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[24] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[25] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[25] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[26] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[26] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[27] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[27] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[28] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[28] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[29] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[29] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[30] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[30] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[31] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[31] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[32] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[32] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[33] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[33] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[34] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[34] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[35] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[35] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[36] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[36] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[37] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[37] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[38] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[38] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[39] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[39] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[0]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[0]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[10]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[10]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[12]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[12]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[14]  ;
++--------+--------------+----------------+------------------+-------+------------+-------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------+
+; Setup Times                                                                     ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; letter_code_i[*]  ; clk        ; 6.899  ; 6.899  ; Rise       ; clk             ;
+;  letter_code_i[0] ; clk        ; 6.187  ; 6.187  ; Rise       ; clk             ;
+;  letter_code_i[1] ; clk        ; 6.657  ; 6.657  ; Rise       ; clk             ;
+;  letter_code_i[2] ; clk        ; 5.761  ; 5.761  ; Rise       ; clk             ;
+;  letter_code_i[3] ; clk        ; 6.468  ; 6.468  ; Rise       ; clk             ;
+;  letter_code_i[4] ; clk        ; 6.899  ; 6.899  ; Rise       ; clk             ;
+;  letter_code_i[5] ; clk        ; 5.836  ; 5.836  ; Rise       ; clk             ;
+; letter_space_i    ; clk        ; -0.595 ; -0.595 ; Rise       ; clk             ;
+; start_i           ; clk        ; 0.781  ; 0.781  ; Rise       ; clk             ;
+; word_space_i      ; clk        ; 3.293  ; 3.293  ; Rise       ; clk             ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Hold Times                                                                      ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; letter_code_i[*]  ; clk        ; -3.277 ; -3.277 ; Rise       ; clk             ;
+;  letter_code_i[0] ; clk        ; -4.015 ; -4.015 ; Rise       ; clk             ;
+;  letter_code_i[1] ; clk        ; -3.860 ; -3.860 ; Rise       ; clk             ;
+;  letter_code_i[2] ; clk        ; -3.984 ; -3.984 ; Rise       ; clk             ;
+;  letter_code_i[3] ; clk        ; -3.614 ; -3.614 ; Rise       ; clk             ;
+;  letter_code_i[4] ; clk        ; -3.277 ; -3.277 ; Rise       ; clk             ;
+;  letter_code_i[5] ; clk        ; -3.359 ; -3.359 ; Rise       ; clk             ;
+; letter_space_i    ; clk        ; 0.968  ; 0.968  ; Rise       ; clk             ;
+; start_i           ; clk        ; 0.959  ; 0.959  ; Rise       ; clk             ;
+; word_space_i      ; clk        ; -3.060 ; -3.060 ; Rise       ; clk             ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; busy_o    ; clk        ; 6.664 ; 6.664 ; Rise       ; clk             ;
+; morse_o   ; clk        ; 6.382 ; 6.382 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; busy_o    ; clk        ; 6.664 ; 6.664 ; Rise       ; clk             ;
+; morse_o   ; clk        ; 6.382 ; 6.382 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -0.897 ; -36.960       ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.380 ; -56.380               ;
++-------+--------+-----------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk'                                                                                                                                                                      ;
++--------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                             ; To Node                                               ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.897 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.929      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.880 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.912      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.837 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.869      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.835 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.867      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.834 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.866      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.827 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.859      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[26] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[30] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[32] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[34] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[36] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[38] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[27] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[31] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[33] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[35] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[37] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[39] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.826 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.858      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.821 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.853      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[5]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[7]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[9]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[6]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[8]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[16] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[18] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.819 ; left_shift_register:u_shift|letter_morse_code_reg[39] ; left_shift_register:u_shift|letter_morse_code_reg[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.851      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[0]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.813 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 1.000        ; 0.000      ; 1.845      ;
+; -0.809 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|letter_morse_code_reg[26] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.841      ;
+; -0.809 ; left_shift_register:u_shift|letter_morse_code_reg[38] ; left_shift_register:u_shift|letter_morse_code_reg[30] ; clk          ; clk         ; 1.000        ; 0.000      ; 1.841      ;
++--------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk'                                                                                                                                                                      ;
++-------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                             ; To Node                                               ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; fsm:u_fsm|current_state.LETTER_OFF                    ; fsm:u_fsm|current_state.LETTER_OFF                    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; fsm:u_fsm|current_state.SPACE_OFF                     ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.241 ; left_shift_register:u_shift|space_morse_code_reg[6]   ; left_shift_register:u_shift|space_morse_code_reg[8]   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.253 ; left_shift_register:u_shift|letter_morse_code_reg[21] ; left_shift_register:u_shift|letter_morse_code_reg[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.405      ;
+; 0.270 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.422      ;
+; 0.293 ; left_shift_register:u_shift|letter_morse_code_reg[17] ; left_shift_register:u_shift|letter_morse_code_reg[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.445      ;
+; 0.298 ; left_shift_register:u_shift|letter_morse_code_reg[37] ; left_shift_register:u_shift|letter_morse_code_reg[39] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.450      ;
+; 0.311 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.463      ;
+; 0.320 ; left_shift_register:u_shift|space_morse_code_reg[8]   ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.472      ;
+; 0.324 ; left_shift_register:u_shift|space_morse_code_reg[2]   ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.476      ;
+; 0.330 ; left_shift_register:u_shift|letter_morse_code_reg[6]  ; left_shift_register:u_shift|letter_morse_code_reg[8]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.482      ;
+; 0.331 ; left_shift_register:u_shift|letter_morse_code_reg[31] ; left_shift_register:u_shift|letter_morse_code_reg[33] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.483      ;
+; 0.331 ; left_shift_register:u_shift|space_morse_code_reg[4]   ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.483      ;
+; 0.333 ; left_shift_register:u_shift|letter_morse_code_reg[35] ; left_shift_register:u_shift|letter_morse_code_reg[37] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.485      ;
+; 0.341 ; left_shift_register:u_shift|space_morse_code_reg[12]  ; left_shift_register:u_shift|space_morse_code_reg[14]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.493      ;
+; 0.362 ; fsm:u_fsm|current_state.LETTER_OFF                    ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.514      ;
+; 0.364 ; left_shift_register:u_shift|letter_morse_code_reg[36] ; left_shift_register:u_shift|letter_morse_code_reg[38] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.516      ;
+; 0.371 ; left_shift_register:u_shift|space_morse_code_reg[0]   ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; left_shift_register:u_shift|space_morse_code_reg[10]  ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.523      ;
+; 0.372 ; left_shift_register:u_shift|letter_morse_code_reg[5]  ; left_shift_register:u_shift|letter_morse_code_reg[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.524      ;
+; 0.377 ; fsm:u_fsm|current_state.IDLE                          ; fsm:u_fsm|current_state.LETTER_ON                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.529      ;
+; 0.378 ; left_shift_register:u_shift|letter_morse_code_reg[33] ; left_shift_register:u_shift|letter_morse_code_reg[35] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.530      ;
+; 0.379 ; left_shift_register:u_shift|letter_morse_code_reg[9]  ; left_shift_register:u_shift|letter_morse_code_reg[11] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.531      ;
+; 0.383 ; left_shift_register:u_shift|letter_morse_code_reg[8]  ; left_shift_register:u_shift|letter_morse_code_reg[10] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.535      ;
+; 0.387 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[0]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.539      ;
+; 0.387 ; half_second_counter:u_counter|count_reg[3]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.539      ;
+; 0.388 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.540      ;
+; 0.394 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.546      ;
+; 0.394 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.546      ;
+; 0.395 ; fsm:u_fsm|current_state.SPACE_OFF                     ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.547      ;
+; 0.400 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.552      ;
+; 0.409 ; fsm:u_fsm|current_state.LETTER_ON                     ; fsm:u_fsm|current_state.LETTER_OFF                    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.561      ;
+; 0.410 ; left_shift_register:u_shift|letter_morse_code_reg[10] ; left_shift_register:u_shift|letter_morse_code_reg[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.562      ;
+; 0.416 ; left_shift_register:u_shift|letter_morse_code_reg[30] ; left_shift_register:u_shift|letter_morse_code_reg[32] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.568      ;
+; 0.416 ; left_shift_register:u_shift|letter_morse_code_reg[34] ; left_shift_register:u_shift|letter_morse_code_reg[36] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.568      ;
+; 0.419 ; left_shift_register:u_shift|letter_morse_code_reg[18] ; left_shift_register:u_shift|letter_morse_code_reg[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.571      ;
+; 0.421 ; left_shift_register:u_shift|letter_morse_code_reg[23] ; left_shift_register:u_shift|letter_morse_code_reg[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.573      ;
+; 0.427 ; left_shift_register:u_shift|letter_morse_code_reg[29] ; left_shift_register:u_shift|letter_morse_code_reg[31] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.579      ;
+; 0.441 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.593      ;
+; 0.442 ; left_shift_register:u_shift|letter_morse_code_reg[32] ; left_shift_register:u_shift|letter_morse_code_reg[34] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.594      ;
+; 0.447 ; left_shift_register:u_shift|letter_morse_code_reg[13] ; left_shift_register:u_shift|letter_morse_code_reg[15] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.599      ;
+; 0.453 ; left_shift_register:u_shift|letter_morse_code_reg[20] ; left_shift_register:u_shift|letter_morse_code_reg[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.605      ;
+; 0.459 ; left_shift_register:u_shift|letter_morse_code_reg[12] ; left_shift_register:u_shift|letter_morse_code_reg[14] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.611      ;
+; 0.461 ; left_shift_register:u_shift|space_morse_code_reg[14]  ; fsm:u_fsm|current_state.LETTER_OFF                    ; clk          ; clk         ; 0.000        ; 0.001      ; 0.614      ;
+; 0.475 ; start_i_1d                                            ; fsm:u_fsm|current_state.LETTER_ON                     ; clk          ; clk         ; 0.000        ; -0.001     ; 0.626      ;
+; 0.492 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[6]  ; clk          ; clk         ; 0.000        ; -0.001     ; 0.643      ;
+; 0.493 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[18] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.644      ;
+; 0.493 ; half_second_counter:u_counter|count_reg[5]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.645      ;
+; 0.494 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[19] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.645      ;
+; 0.496 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[7]  ; clk          ; clk         ; 0.000        ; -0.001     ; 0.647      ;
+; 0.500 ; half_second_counter:u_counter|count_reg[4]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.652      ;
+; 0.511 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[30] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.662      ;
+; 0.511 ; left_shift_register:u_shift|letter_morse_code_reg[11] ; left_shift_register:u_shift|letter_morse_code_reg[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.663      ;
+; 0.511 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[35] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.662      ;
+; 0.513 ; left_shift_register:u_shift|letter_morse_code_reg[22] ; left_shift_register:u_shift|letter_morse_code_reg[24] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.665      ;
+; 0.514 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[34] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.665      ;
+; 0.515 ; left_shift_register:u_shift|letter_morse_code_reg[14] ; left_shift_register:u_shift|letter_morse_code_reg[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.667      ;
+; 0.524 ; left_shift_register:u_shift|letter_morse_code_reg[15] ; left_shift_register:u_shift|letter_morse_code_reg[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.676      ;
+; 0.531 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.683      ;
+; 0.534 ; half_second_counter:u_counter|count_reg[2]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.686      ;
+; 0.536 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[39] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.687      ;
+; 0.537 ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.689      ;
+; 0.537 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[38] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.688      ;
+; 0.539 ; fsm:u_fsm|current_state.IDLE                          ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.691      ;
+; 0.540 ; left_shift_register:u_shift|letter_morse_code_reg[19] ; left_shift_register:u_shift|letter_morse_code_reg[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.692      ;
+; 0.550 ; half_second_counter:u_counter|count_reg[5]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.702      ;
+; 0.550 ; left_shift_register:u_shift|letter_morse_code_reg[28] ; left_shift_register:u_shift|letter_morse_code_reg[30] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.702      ;
+; 0.552 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.704      ;
+; 0.558 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.710      ;
+; 0.559 ; half_second_counter:u_counter|count_reg[1]            ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; -0.001     ; 0.710      ;
+; 0.559 ; fsm:u_fsm|current_state.LETTER_ON                     ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; clk          ; clk         ; 0.000        ; -0.001     ; 0.710      ;
+; 0.562 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.714      ;
+; 0.566 ; half_second_counter:u_counter|count_reg[1]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.718      ;
+; 0.572 ; half_second_counter:u_counter|count_reg[3]            ; half_second_counter:u_counter|count_reg[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.724      ;
+; 0.582 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[11] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.733      ;
+; 0.583 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[22] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.734      ;
+; 0.584 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[10] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.735      ;
+; 0.587 ; left_shift_register:u_shift|letter_morse_code_reg[16] ; left_shift_register:u_shift|letter_morse_code_reg[18] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.739      ;
+; 0.597 ; half_second_counter:u_counter|count_reg[4]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.749      ;
+; 0.597 ; half_second_counter:u_counter|count_reg[0]            ; half_second_counter:u_counter|count_reg[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.749      ;
+; 0.617 ; half_second_counter:u_counter|count_reg[4]            ; half_second_counter:u_counter|count_reg[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.769      ;
+; 0.622 ; left_shift_register:u_shift|letter_morse_code_reg[3]  ; left_shift_register:u_shift|letter_morse_code_reg[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.774      ;
+; 0.627 ; fsm:u_fsm|current_state.LETTER_ON                     ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.779      ;
+; 0.630 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[27] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.781      ;
+; 0.631 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[26] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.782      ;
+; 0.632 ; start_i_1d                                            ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; -0.001     ; 0.783      ;
+; 0.633 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[12]  ; clk          ; clk         ; 0.000        ; -0.001     ; 0.784      ;
+; 0.634 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[4]   ; clk          ; clk         ; 0.000        ; -0.001     ; 0.785      ;
+; 0.634 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[2]   ; clk          ; clk         ; 0.000        ; -0.001     ; 0.785      ;
+; 0.635 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[31] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.786      ;
+; 0.636 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[10]  ; clk          ; clk         ; 0.000        ; -0.001     ; 0.787      ;
+; 0.639 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|space_morse_code_reg[6]   ; clk          ; clk         ; 0.000        ; -0.001     ; 0.790      ;
+; 0.639 ; start_i_1d                                            ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; -0.001     ; 0.790      ;
+; 0.643 ; fsm:u_fsm|current_state.IDLE                          ; left_shift_register:u_shift|letter_morse_code_reg[15] ; clk          ; clk         ; 0.000        ; -0.001     ; 0.794      ;
+; 0.647 ; half_second_counter:u_counter|count_reg[2]            ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; -0.001     ; 0.798      ;
+; 0.654 ; fsm:u_fsm|current_state.LETTER_ON                     ; fsm:u_fsm|current_state.SPACE_OFF                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.806      ;
+; 0.661 ; half_second_counter:u_counter|count_reg[5]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.813      ;
+; 0.679 ; left_shift_register:u_shift|space_morse_code_reg[14]  ; fsm:u_fsm|current_state.IDLE                          ; clk          ; clk         ; 0.000        ; 0.001      ; 0.832      ;
+; 0.683 ; half_second_counter:u_counter|count_reg[3]            ; half_second_counter:u_counter|count_reg[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.835      ;
++-------+-------------------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk'                                                                                                  ;
++--------+--------------+----------------+------------------+-------+------------+-------------------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                                ;
++--------+--------------+----------------+------------------+-------+------------+-------------------------------------------------------+
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; clk   ; Rise       ; clk                                                   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.IDLE                          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.IDLE                          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_OFF                    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_OFF                    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_ON                     ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.LETTER_ON                     ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; fsm:u_fsm|current_state.SPACE_OFF                     ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; fsm:u_fsm|current_state.SPACE_OFF                     ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[0]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[0]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[1]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[1]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[2]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[2]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[3]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[3]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[4]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[4]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[5]            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; half_second_counter:u_counter|count_reg[5]            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[16] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[16] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[17] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[17] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[18] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[18] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[19] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[19] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[20] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[20] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[21] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[21] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[22] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[22] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[23] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[23] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[24] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[24] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[25] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[25] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[26] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[26] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[27] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[27] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[28] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[28] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[29] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[29] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[30] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[30] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[31] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[31] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[32] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[32] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[33] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[33] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[34] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[34] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[35] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[35] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[36] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[36] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[37] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[37] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[38] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[38] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[39] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[39] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|letter_morse_code_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[0]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[0]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[10]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[10]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[12]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[12]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_shift_register:u_shift|space_morse_code_reg[14]  ;
++--------+--------------+----------------+------------------+-------+------------+-------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------+
+; Setup Times                                                                     ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; letter_code_i[*]  ; clk        ; 3.352  ; 3.352  ; Rise       ; clk             ;
+;  letter_code_i[0] ; clk        ; 3.032  ; 3.032  ; Rise       ; clk             ;
+;  letter_code_i[1] ; clk        ; 3.230  ; 3.230  ; Rise       ; clk             ;
+;  letter_code_i[2] ; clk        ; 2.888  ; 2.888  ; Rise       ; clk             ;
+;  letter_code_i[3] ; clk        ; 3.170  ; 3.170  ; Rise       ; clk             ;
+;  letter_code_i[4] ; clk        ; 3.352  ; 3.352  ; Rise       ; clk             ;
+;  letter_code_i[5] ; clk        ; 2.874  ; 2.874  ; Rise       ; clk             ;
+; letter_space_i    ; clk        ; -0.606 ; -0.606 ; Rise       ; clk             ;
+; start_i           ; clk        ; 0.051  ; 0.051  ; Rise       ; clk             ;
+; word_space_i      ; clk        ; 1.802  ; 1.802  ; Rise       ; clk             ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Hold Times                                                                      ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; letter_code_i[*]  ; clk        ; -1.757 ; -1.757 ; Rise       ; clk             ;
+;  letter_code_i[0] ; clk        ; -2.076 ; -2.076 ; Rise       ; clk             ;
+;  letter_code_i[1] ; clk        ; -2.011 ; -2.011 ; Rise       ; clk             ;
+;  letter_code_i[2] ; clk        ; -2.059 ; -2.059 ; Rise       ; clk             ;
+;  letter_code_i[3] ; clk        ; -1.874 ; -1.874 ; Rise       ; clk             ;
+;  letter_code_i[4] ; clk        ; -1.757 ; -1.757 ; Rise       ; clk             ;
+;  letter_code_i[5] ; clk        ; -1.781 ; -1.781 ; Rise       ; clk             ;
+; letter_space_i    ; clk        ; 0.816  ; 0.816  ; Rise       ; clk             ;
+; start_i           ; clk        ; 0.791  ; 0.791  ; Rise       ; clk             ;
+; word_space_i      ; clk        ; -1.679 ; -1.679 ; Rise       ; clk             ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; busy_o    ; clk        ; 3.805 ; 3.805 ; Rise       ; clk             ;
+; morse_o   ; clk        ; 3.654 ; 3.654 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; busy_o    ; clk        ; 3.805 ; 3.805 ; Rise       ; clk             ;
+; morse_o   ; clk        ; 3.654 ; 3.654 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                            ;
++------------------+----------+-------+----------+---------+---------------------+
+; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -3.050   ; 0.215 ; N/A      ; N/A     ; -1.380              ;
+;  clk             ; -3.050   ; 0.215 ; N/A      ; N/A     ; -1.380              ;
+; Design-wide TNS  ; -138.706 ; 0.0   ; 0.0      ; 0.0     ; -56.38              ;
+;  clk             ; -138.706 ; 0.000 ; N/A      ; N/A     ; -56.380             ;
++------------------+----------+-------+----------+---------+---------------------+
+
+
++---------------------------------------------------------------------------------+
+; Setup Times                                                                     ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; letter_code_i[*]  ; clk        ; 6.899  ; 6.899  ; Rise       ; clk             ;
+;  letter_code_i[0] ; clk        ; 6.187  ; 6.187  ; Rise       ; clk             ;
+;  letter_code_i[1] ; clk        ; 6.657  ; 6.657  ; Rise       ; clk             ;
+;  letter_code_i[2] ; clk        ; 5.761  ; 5.761  ; Rise       ; clk             ;
+;  letter_code_i[3] ; clk        ; 6.468  ; 6.468  ; Rise       ; clk             ;
+;  letter_code_i[4] ; clk        ; 6.899  ; 6.899  ; Rise       ; clk             ;
+;  letter_code_i[5] ; clk        ; 5.836  ; 5.836  ; Rise       ; clk             ;
+; letter_space_i    ; clk        ; -0.595 ; -0.595 ; Rise       ; clk             ;
+; start_i           ; clk        ; 0.781  ; 0.781  ; Rise       ; clk             ;
+; word_space_i      ; clk        ; 3.293  ; 3.293  ; Rise       ; clk             ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Hold Times                                                                      ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; letter_code_i[*]  ; clk        ; -1.757 ; -1.757 ; Rise       ; clk             ;
+;  letter_code_i[0] ; clk        ; -2.076 ; -2.076 ; Rise       ; clk             ;
+;  letter_code_i[1] ; clk        ; -2.011 ; -2.011 ; Rise       ; clk             ;
+;  letter_code_i[2] ; clk        ; -2.059 ; -2.059 ; Rise       ; clk             ;
+;  letter_code_i[3] ; clk        ; -1.874 ; -1.874 ; Rise       ; clk             ;
+;  letter_code_i[4] ; clk        ; -1.757 ; -1.757 ; Rise       ; clk             ;
+;  letter_code_i[5] ; clk        ; -1.781 ; -1.781 ; Rise       ; clk             ;
+; letter_space_i    ; clk        ; 0.968  ; 0.968  ; Rise       ; clk             ;
+; start_i           ; clk        ; 0.959  ; 0.959  ; Rise       ; clk             ;
+; word_space_i      ; clk        ; -1.679 ; -1.679 ; Rise       ; clk             ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; busy_o    ; clk        ; 6.664 ; 6.664 ; Rise       ; clk             ;
+; morse_o   ; clk        ; 6.382 ; 6.382 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; busy_o    ; clk        ; 3.805 ; 3.805 ; Rise       ; clk             ;
+; morse_o   ; clk        ; 3.654 ; 3.654 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 2186     ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 2186     ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 10    ; 10   ;
+; Unconstrained Input Port Paths  ; 275   ; 275  ;
+; Unconstrained Output Ports      ; 2     ; 2    ;
+; Unconstrained Output Port Paths ; 2     ; 2    ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sat May 30 07:05:25 2026
+Info: Command: quartus_sta morse_machine -c morse_machine
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'morse_machine.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk clk
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -3.050
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.050      -138.706 clk 
+Info (332146): Worst-case hold slack is 0.391
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.391         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.380
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.380       -56.380 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.897
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.897       -36.960 clk 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.380
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.380       -56.380 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 4553 megabytes
+    Info: Processing ended: Sat May 30 07:05:26 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

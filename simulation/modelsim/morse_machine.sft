@@ -1,0 +1,5 @@
+set tool_name "ModelSim-Altera (Verilog)"
+set corner_file_list {
+	{{"Slow Model"} {morse_machine.vo morse_machine_v.sdo}}
+	{{"Fast Model"} {morse_machine_fast.vo morse_machine_v_fast.sdo}}
+}

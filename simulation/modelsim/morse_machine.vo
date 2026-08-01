@@ -1,0 +1,4164 @@
+// Copyright (C) 1991-2013 Altera Corporation
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and its AMPP partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, Altera MegaCore Function License 
+// Agreement, or other applicable license agreement, including, 
+// without limitation, that your use is for the sole purpose of 
+// programming logic devices manufactured by Altera and sold by 
+// Altera or its authorized distributors.  Please refer to the 
+// applicable agreement for further details.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus II 64-Bit"
+// VERSION "Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition"
+
+// DATE "05/30/2026 07:05:28"
+
+// 
+// Device: Altera EP2C35F672C6 Package FBGA672
+// 
+
+// 
+// This Verilog file should be used for ModelSim-Altera (Verilog) only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module generator (
+	clk,
+	rst_n,
+	letter_code_i,
+	letter_space_i,
+	word_space_i,
+	start_i,
+	morse_o,
+	busy_o);
+input 	clk;
+input 	rst_n;
+input 	[5:0] letter_code_i;
+input 	letter_space_i;
+input 	word_space_i;
+input 	start_i;
+output 	morse_o;
+output 	busy_o;
+
+// Design Ports Information
+// morse_o	=>  Location: PIN_C12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 24mA
+// busy_o	=>  Location: PIN_J10,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 24mA
+// start_i	=>  Location: PIN_C13,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// clk	=>  Location: PIN_P2,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// rst_n	=>  Location: PIN_P1,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// letter_space_i	=>  Location: PIN_D13,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// word_space_i	=>  Location: PIN_A14,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// letter_code_i[5]	=>  Location: PIN_B12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// letter_code_i[0]	=>  Location: PIN_B11,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// letter_code_i[1]	=>  Location: PIN_F12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// letter_code_i[2]	=>  Location: PIN_J11,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// letter_code_i[3]	=>  Location: PIN_G12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// letter_code_i[4]	=>  Location: PIN_C11,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+// synopsys translate_off
+initial $sdf_annotate("morse_machine_v.sdo");
+// synopsys translate_on
+
+wire \u_counter|Add0~6_combout ;
+wire \u_fsm|current_state.SPACE_OFF~regout ;
+wire \u_shift|Equal0~0_combout ;
+wire \u_shift|Equal0~7_combout ;
+wire \u_shift|Equal1~0_combout ;
+wire \u_shift|Equal1~1_combout ;
+wire \u_shift|Equal1~2_combout ;
+wire \u_fsm|current_state.SPACE_OFF~0_combout ;
+wire \u_fsm|current_state.SPACE_OFF~1_combout ;
+wire \u_decoder|WideOr0~0_combout ;
+wire \u_shift|letter_morse_code_reg~22_combout ;
+wire \u_decoder|WideOr7~0_combout ;
+wire \u_shift|letter_morse_code_reg~26_combout ;
+wire \u_decoder|WideOr10~0_combout ;
+wire \u_decoder|WideOr13~0_combout ;
+wire \u_shift|letter_morse_code_reg~32_combout ;
+wire \u_decoder|WideOr17~0_combout ;
+wire \u_decoder|WideOr17~1_combout ;
+wire \u_shift|letter_morse_code_reg~43_combout ;
+wire \u_decoder|WideOr2~1_combout ;
+wire \u_decoder|WideOr2~2_combout ;
+wire \u_decoder|WideOr8~1_combout ;
+wire \u_decoder|WideOr12~0_combout ;
+wire \u_decoder|WideOr12~1_combout ;
+wire \u_decoder|WideOr12~2_combout ;
+wire \u_decoder|WideOr11~7_combout ;
+wire \u_decoder|WideOr12~3_combout ;
+wire \u_decoder|WideOr14~1_combout ;
+wire \u_shift|letter_morse_code_reg[33]~feeder_combout ;
+wire \u_shift|letter_morse_code_reg[20]~feeder_combout ;
+wire \clk~combout ;
+wire \clk~clkctrl_outclk ;
+wire \u_decoder|WideOr0~1_combout ;
+wire \u_decoder|WideOr0~2_combout ;
+wire \u_shift|letter_morse_code_reg[37]~feeder_combout ;
+wire \u_decoder|WideOr11~0_combout ;
+wire \u_shift|letter_morse_code_reg~19_combout ;
+wire \u_decoder|WideOr1~0_combout ;
+wire \u_decoder|WideOr1~1_combout ;
+wire \u_shift|letter_morse_code_reg[36]~feeder_combout ;
+wire \u_decoder|WideOr3~0_combout ;
+wire \u_decoder|WideOr2~0_combout ;
+wire \u_decoder|WideOr3~1_combout ;
+wire \u_shift|letter_morse_code_reg[32]~feeder_combout ;
+wire \u_decoder|WideOr6~0_combout ;
+wire \u_decoder|WideOr6~1_combout ;
+wire \u_decoder|WideOr6~2_combout ;
+wire \u_shift|letter_morse_code_reg[28]~feeder_combout ;
+wire \u_shift|letter_morse_code_reg~29_combout ;
+wire \u_shift|letter_morse_code_reg~25_combout ;
+wire \u_shift|letter_morse_code_reg~30_combout ;
+wire \rst_n~combout ;
+wire \rst_n~clkctrl_outclk ;
+wire \u_counter|Add0~1 ;
+wire \u_counter|Add0~2_combout ;
+wire \u_counter|Add0~3 ;
+wire \u_counter|Add0~5 ;
+wire \u_counter|Add0~7 ;
+wire \u_counter|Add0~8_combout ;
+wire \u_counter|count_reg~1_combout ;
+wire \start_i~combout ;
+wire \start_i_1d~regout ;
+wire \u_fsm|enable_i~combout ;
+wire \u_counter|Add0~9 ;
+wire \u_counter|Add0~10_combout ;
+wire \u_counter|Add0~4_combout ;
+wire \u_counter|count_reg~0_combout ;
+wire \u_counter|Add0~0_combout ;
+wire \u_counter|Equal0~0_combout ;
+wire \u_counter|count_reg~2_combout ;
+wire \u_counter|Equal0~1_combout ;
+wire \u_decoder|WideOr20~0_combout ;
+wire \u_decoder|WideOr18~0_combout ;
+wire \u_decoder|WideOr18~1_combout ;
+wire \u_decoder|WideOr18~2_combout ;
+wire \u_decoder|WideOr21~0_combout ;
+wire \u_shift|letter_morse_code_reg~36_combout ;
+wire \u_decoder|WideOr21~2_combout ;
+wire \u_decoder|WideOr20~1_combout ;
+wire \u_shift|letter_morse_code_reg[8]~feeder_combout ;
+wire \u_decoder|WideOr21~1_combout ;
+wire \u_decoder|WideOr11~1_combout ;
+wire \u_shift|letter_morse_code_reg~39_combout ;
+wire \u_shift|letter_morse_code_reg~40_combout ;
+wire \u_shift|letter_morse_code_reg~41_combout ;
+wire \u_shift|letter_morse_code_reg~38_combout ;
+wire \u_shift|letter_morse_code_reg[13]~feeder_combout ;
+wire \u_shift|letter_morse_code_reg[9]~feeder_combout ;
+wire \u_shift|letter_morse_code_reg~37_combout ;
+wire \u_shift|Equal0~5_combout ;
+wire \u_decoder|WideOr16~0_combout ;
+wire \u_shift|letter_morse_code_reg~51_combout ;
+wire \u_shift|letter_morse_code_reg~33_combout ;
+wire \u_shift|letter_morse_code_reg~35_combout ;
+wire \u_shift|letter_morse_code_reg~34_combout ;
+wire \u_shift|Equal0~3_combout ;
+wire \u_decoder|WideOr10~1_combout ;
+wire \u_shift|letter_morse_code_reg~31_combout ;
+wire \u_shift|letter_morse_code_reg~48_combout ;
+wire \u_decoder|WideOr14~0_combout ;
+wire \u_decoder|WideOr14~2_combout ;
+wire \u_shift|letter_morse_code_reg[17]~feeder_combout ;
+wire \u_shift|letter_morse_code_reg~49_combout ;
+wire \u_decoder|WideOr13~1_combout ;
+wire \u_decoder|WideOr15~0_combout ;
+wire \u_decoder|WideOr15~1_combout ;
+wire \u_shift|letter_morse_code_reg[16]~feeder_combout ;
+wire \u_shift|letter_morse_code_reg~50_combout ;
+wire \u_shift|Equal0~2_combout ;
+wire \u_decoder|WideOr5~0_combout ;
+wire \u_decoder|WideOr5~1_combout ;
+wire \u_decoder|WideOr5~2_combout ;
+wire \u_shift|letter_morse_code_reg[29]~feeder_combout ;
+wire \u_decoder|WideOr8~0_combout ;
+wire \u_decoder|WideOr8~2_combout ;
+wire \u_shift|letter_morse_code_reg[25]~feeder_combout ;
+wire \u_decoder|WideOr11~3_combout ;
+wire \u_decoder|WideOr11~4_combout ;
+wire \u_decoder|WideOr11~5_combout ;
+wire \u_decoder|WideOr11~2_combout ;
+wire \u_decoder|WideOr11~6_combout ;
+wire \u_shift|letter_morse_code_reg[21]~feeder_combout ;
+wire \u_shift|letter_morse_code_reg~47_combout ;
+wire \u_shift|letter_morse_code_reg~27_combout ;
+wire \u_shift|letter_morse_code_reg~28_combout ;
+wire \u_shift|letter_morse_code_reg~45_combout ;
+wire \u_shift|Equal0~1_combout ;
+wire \u_shift|Equal0~4_combout ;
+wire \u_shift|Equal0~9_combout ;
+wire \u_decoder|WideOr22~0_combout ;
+wire \u_shift|letter_morse_code_reg~52_combout ;
+wire \u_shift|letter_morse_code_reg~42_combout ;
+wire \u_shift|letter_morse_code_reg~44_combout ;
+wire \u_shift|Equal0~6_combout ;
+wire \u_decoder|WideOr9~0_combout ;
+wire \u_decoder|WideOr9~1_combout ;
+wire \u_decoder|WideOr9~2_combout ;
+wire \u_shift|letter_morse_code_reg[24]~feeder_combout ;
+wire \u_shift|Equal0~8_combout ;
+wire \u_shift|Equal0~10_combout ;
+wire \u_shift|always0~0_combout ;
+wire \u_shift|letter_morse_code_reg[39]~17_combout ;
+wire \u_shift|letter_morse_code_reg~23_combout ;
+wire \u_shift|letter_morse_code_reg~24_combout ;
+wire \u_shift|letter_morse_code_reg~46_combout ;
+wire \u_shift|letter_morse_code_reg~21_combout ;
+wire \u_shift|letter_morse_code_reg~18_combout ;
+wire \u_fsm|current_state~12_combout ;
+wire \word_space_i~combout ;
+wire \u_decoder|space_morse_code_o[14]~0_combout ;
+wire \letter_space_i~combout ;
+wire \u_shift|space_morse_code_reg~2_combout ;
+wire \u_shift|space_morse_code_reg~0_combout ;
+wire \u_shift|space_morse_code_reg~7_combout ;
+wire \u_shift|space_morse_code_reg~6_combout ;
+wire \u_shift|space_morse_code_reg~5_combout ;
+wire \u_shift|space_morse_code_reg~4_combout ;
+wire \u_shift|space_morse_code_reg~3_combout ;
+wire \u_shift|space_morse_code_reg~1_combout ;
+wire \u_fsm|current_state~13_combout ;
+wire \start~0_combout ;
+wire \u_fsm|always0~0_combout ;
+wire \u_fsm|current_state.LETTER_OFF~regout ;
+wire \u_fsm|Equal1~0_combout ;
+wire \u_fsm|always1~0_combout ;
+wire \u_fsm|Selector0~0_combout ;
+wire \u_fsm|Selector0~1_combout ;
+wire \u_fsm|Selector0~2_combout ;
+wire \u_fsm|current_state.IDLE~regout ;
+wire \u_shift|letter_morse_code_reg~20_combout ;
+wire \u_shift|letter_morse_code_reg~16_combout ;
+wire \u_fsm|Selector1~0_combout ;
+wire \u_fsm|Selector1~1_combout ;
+wire \u_fsm|current_state.LETTER_ON~regout ;
+wire [15:0] \u_shift|space_morse_code_reg ;
+wire [39:0] \u_shift|letter_morse_code_reg ;
+wire [5:0] \u_counter|count_reg ;
+wire [5:0] \letter_code_i~combout ;
+
+
+// Location: LCFF_X29_Y34_N7
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[33] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[33]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [31]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [33]));
+
+// Location: LCFF_X31_Y34_N7
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[20] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[20]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [18]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [20]));
+
+// Location: LCCOMB_X31_Y35_N12
+cycloneii_lcell_comb \u_counter|Add0~6 (
+// Equation(s):
+// \u_counter|Add0~6_combout  = (\u_counter|count_reg [3] & (!\u_counter|Add0~5 )) # (!\u_counter|count_reg [3] & ((\u_counter|Add0~5 ) # (GND)))
+// \u_counter|Add0~7  = CARRY((!\u_counter|Add0~5 ) # (!\u_counter|count_reg [3]))
+
+	.dataa(\u_counter|count_reg [3]),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(\u_counter|Add0~5 ),
+	.combout(\u_counter|Add0~6_combout ),
+	.cout(\u_counter|Add0~7 ));
+// synopsys translate_off
+defparam \u_counter|Add0~6 .lut_mask = 16'h5A5F;
+defparam \u_counter|Add0~6 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y35_N13
+cycloneii_lcell_ff \u_counter|count_reg[3] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_counter|Add0~6_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|enable_i~combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_counter|count_reg [3]));
+
+// Location: LCFF_X30_Y35_N25
+cycloneii_lcell_ff \u_fsm|current_state.SPACE_OFF (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_fsm|current_state.SPACE_OFF~1_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_fsm|current_state.SPACE_OFF~regout ));
+
+// Location: LCCOMB_X29_Y34_N30
+cycloneii_lcell_comb \u_shift|Equal0~0 (
+// Equation(s):
+// \u_shift|Equal0~0_combout  = (!\u_shift|letter_morse_code_reg [39] & (!\u_shift|letter_morse_code_reg [38] & (!\u_shift|letter_morse_code_reg [35] & !\u_shift|letter_morse_code_reg [34])))
+
+	.dataa(\u_shift|letter_morse_code_reg [39]),
+	.datab(\u_shift|letter_morse_code_reg [38]),
+	.datac(\u_shift|letter_morse_code_reg [35]),
+	.datad(\u_shift|letter_morse_code_reg [34]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~0 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N11
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[5] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~43_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [5]));
+
+// Location: LCCOMB_X29_Y34_N14
+cycloneii_lcell_comb \u_shift|Equal0~7 (
+// Equation(s):
+// \u_shift|Equal0~7_combout  = (!\u_shift|letter_morse_code_reg [32] & (!\u_shift|letter_morse_code_reg [36] & (!\u_shift|letter_morse_code_reg [37] & !\u_shift|letter_morse_code_reg [33])))
+
+	.dataa(\u_shift|letter_morse_code_reg [32]),
+	.datab(\u_shift|letter_morse_code_reg [36]),
+	.datac(\u_shift|letter_morse_code_reg [37]),
+	.datad(\u_shift|letter_morse_code_reg [33]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~7_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~7 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~7 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N4
+cycloneii_lcell_comb \u_shift|Equal1~0 (
+// Equation(s):
+// \u_shift|Equal1~0_combout  = (!\u_shift|space_morse_code_reg [12] & (!\u_shift|space_morse_code_reg [0] & (!\u_shift|space_morse_code_reg [8] & !\u_shift|space_morse_code_reg [10])))
+
+	.dataa(\u_shift|space_morse_code_reg [12]),
+	.datab(\u_shift|space_morse_code_reg [0]),
+	.datac(\u_shift|space_morse_code_reg [8]),
+	.datad(\u_shift|space_morse_code_reg [10]),
+	.cin(gnd),
+	.combout(\u_shift|Equal1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal1~0 .lut_mask = 16'h0001;
+defparam \u_shift|Equal1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N18
+cycloneii_lcell_comb \u_shift|Equal1~1 (
+// Equation(s):
+// \u_shift|Equal1~1_combout  = (!\u_shift|space_morse_code_reg [4] & !\u_shift|space_morse_code_reg [6])
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\u_shift|space_morse_code_reg [4]),
+	.datad(\u_shift|space_morse_code_reg [6]),
+	.cin(gnd),
+	.combout(\u_shift|Equal1~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal1~1 .lut_mask = 16'h000F;
+defparam \u_shift|Equal1~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N6
+cycloneii_lcell_comb \u_shift|Equal1~2 (
+// Equation(s):
+// \u_shift|Equal1~2_combout  = (!\u_shift|space_morse_code_reg [2] & (!\u_shift|space_morse_code_reg [14] & (\u_shift|Equal1~0_combout  & \u_shift|Equal1~1_combout )))
+
+	.dataa(\u_shift|space_morse_code_reg [2]),
+	.datab(\u_shift|space_morse_code_reg [14]),
+	.datac(\u_shift|Equal1~0_combout ),
+	.datad(\u_shift|Equal1~1_combout ),
+	.cin(gnd),
+	.combout(\u_shift|Equal1~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal1~2 .lut_mask = 16'h1000;
+defparam \u_shift|Equal1~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y35_N20
+cycloneii_lcell_comb \u_fsm|current_state.SPACE_OFF~0 (
+// Equation(s):
+// \u_fsm|current_state.SPACE_OFF~0_combout  = (\u_fsm|current_state.LETTER_ON~regout  & !\u_shift|space_morse_code_reg [14])
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\u_fsm|current_state.LETTER_ON~regout ),
+	.datad(\u_shift|space_morse_code_reg [14]),
+	.cin(gnd),
+	.combout(\u_fsm|current_state.SPACE_OFF~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|current_state.SPACE_OFF~0 .lut_mask = 16'h00F0;
+defparam \u_fsm|current_state.SPACE_OFF~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y35_N24
+cycloneii_lcell_comb \u_fsm|current_state.SPACE_OFF~1 (
+// Equation(s):
+// \u_fsm|current_state.SPACE_OFF~1_combout  = (\u_fsm|Equal1~0_combout  & ((\u_fsm|always0~0_combout  & (\u_fsm|current_state.SPACE_OFF~0_combout )) # (!\u_fsm|always0~0_combout  & ((\u_fsm|current_state.SPACE_OFF~regout ))))) # (!\u_fsm|Equal1~0_combout  & 
+// (((\u_fsm|current_state.SPACE_OFF~regout ))))
+
+	.dataa(\u_fsm|current_state.SPACE_OFF~0_combout ),
+	.datab(\u_fsm|Equal1~0_combout ),
+	.datac(\u_fsm|current_state.SPACE_OFF~regout ),
+	.datad(\u_fsm|always0~0_combout ),
+	.cin(gnd),
+	.combout(\u_fsm|current_state.SPACE_OFF~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|current_state.SPACE_OFF~1 .lut_mask = 16'hB8F0;
+defparam \u_fsm|current_state.SPACE_OFF~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N12
+cycloneii_lcell_comb \u_decoder|WideOr0~0 (
+// Equation(s):
+// \u_decoder|WideOr0~0_combout  = (\letter_code_i~combout [3] & ((\letter_code_i~combout [1] & ((!\letter_code_i~combout [0]))) # (!\letter_code_i~combout [1] & (\letter_code_i~combout [2])))) # (!\letter_code_i~combout [3] & ((\letter_code_i~combout [0] & 
+// (!\letter_code_i~combout [2])) # (!\letter_code_i~combout [0] & ((\letter_code_i~combout [1])))))
+
+	.dataa(\letter_code_i~combout [3]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [1]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr0~0 .lut_mask = 16'h19F8;
+defparam \u_decoder|WideOr0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N12
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~22 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~22_combout  = (\letter_code_i~combout [5] & !\u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\letter_code_i~combout [5]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~22_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~22 .lut_mask = 16'h00F0;
+defparam \u_shift|letter_morse_code_reg~22 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N6
+cycloneii_lcell_comb \u_decoder|WideOr7~0 (
+// Equation(s):
+// \u_decoder|WideOr7~0_combout  = (\letter_code_i~combout [1]) # (\letter_code_i~combout [0] $ (((\letter_code_i~combout [3] & \letter_code_i~combout [2]))))
+
+	.dataa(\letter_code_i~combout [3]),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr7~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr7~0 .lut_mask = 16'hDFEC;
+defparam \u_decoder|WideOr7~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N2
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~26 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~26_combout  = (\letter_code_i~combout [3]) # ((\letter_code_i~combout [2]) # (!\letter_code_i~combout [1]))
+
+	.dataa(vcc),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [1]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~26_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~26 .lut_mask = 16'hFCFF;
+defparam \u_shift|letter_morse_code_reg~26 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N20
+cycloneii_lcell_comb \u_decoder|WideOr10~0 (
+// Equation(s):
+// \u_decoder|WideOr10~0_combout  = (\letter_code_i~combout [1]) # ((\letter_code_i~combout [4]) # ((\letter_code_i~combout [0] & !\letter_code_i~combout [2])))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr10~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr10~0 .lut_mask = 16'hFFAE;
+defparam \u_decoder|WideOr10~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N20
+cycloneii_lcell_comb \u_decoder|WideOr13~0 (
+// Equation(s):
+// \u_decoder|WideOr13~0_combout  = (\letter_code_i~combout [0] & ((\letter_code_i~combout [4]) # (\letter_code_i~combout [1] $ (!\letter_code_i~combout [2])))) # (!\letter_code_i~combout [0] & (\letter_code_i~combout [4] $ (((\letter_code_i~combout [1] & 
+// \letter_code_i~combout [2])))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [4]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr13~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr13~0 .lut_mask = 16'hF978;
+defparam \u_decoder|WideOr13~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N16
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~32 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~32_combout  = (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [3] & ((\u_decoder|WideOr13~0_combout ))) # (!\letter_code_i~combout [3] & (\u_decoder|WideOr13~1_combout ))))
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(\u_decoder|WideOr13~1_combout ),
+	.datac(\u_decoder|WideOr13~0_combout ),
+	.datad(\letter_code_i~combout [3]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~32_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~32 .lut_mask = 16'h5044;
+defparam \u_shift|letter_morse_code_reg~32 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N2
+cycloneii_lcell_comb \u_decoder|WideOr17~0 (
+// Equation(s):
+// \u_decoder|WideOr17~0_combout  = (\letter_code_i~combout [0] & (!\letter_code_i~combout [2] & (\letter_code_i~combout [3] & \letter_code_i~combout [1])))
+
+	.dataa(\letter_code_i~combout [0]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [1]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr17~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr17~0 .lut_mask = 16'h2000;
+defparam \u_decoder|WideOr17~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N20
+cycloneii_lcell_comb \u_decoder|WideOr17~1 (
+// Equation(s):
+// \u_decoder|WideOr17~1_combout  = (\letter_code_i~combout [4] & (((\letter_code_i~combout [5]) # (\u_decoder|WideOr17~0_combout )))) # (!\letter_code_i~combout [4] & (!\u_decoder|WideOr11~1_combout  & (\letter_code_i~combout [5])))
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\u_decoder|WideOr11~1_combout ),
+	.datac(\letter_code_i~combout [5]),
+	.datad(\u_decoder|WideOr17~0_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr17~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr17~1 .lut_mask = 16'hBAB0;
+defparam \u_decoder|WideOr17~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N10
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~43 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~43_combout  = (\u_shift|letter_morse_code_reg~42_combout ) # ((\u_shift|letter_morse_code_reg~22_combout  & ((\u_decoder|WideOr22~0_combout ) # (\letter_code_i~combout [4]))))
+
+	.dataa(\u_decoder|WideOr22~0_combout ),
+	.datab(\letter_code_i~combout [4]),
+	.datac(\u_shift|letter_morse_code_reg~22_combout ),
+	.datad(\u_shift|letter_morse_code_reg~42_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~43_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~43 .lut_mask = 16'hFFE0;
+defparam \u_shift|letter_morse_code_reg~43 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N8
+cycloneii_lcell_comb \u_decoder|WideOr2~1 (
+// Equation(s):
+// \u_decoder|WideOr2~1_combout  = (\letter_code_i~combout [3] & ((\letter_code_i~combout [0] & ((\letter_code_i~combout [4]))) # (!\letter_code_i~combout [0] & ((!\letter_code_i~combout [4]) # (!\letter_code_i~combout [1]))))) # (!\letter_code_i~combout [3] 
+// & ((\letter_code_i~combout [1]) # (\letter_code_i~combout [0] $ (\letter_code_i~combout [4]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr2~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr2~1 .lut_mask = 16'hDB3E;
+defparam \u_decoder|WideOr2~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N6
+cycloneii_lcell_comb \u_decoder|WideOr2~2 (
+// Equation(s):
+// \u_decoder|WideOr2~2_combout  = (!\letter_code_i~combout [5] & ((\letter_code_i~combout [2] & ((\u_decoder|WideOr2~0_combout ))) # (!\letter_code_i~combout [2] & (!\u_decoder|WideOr2~1_combout ))))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr2~1_combout ),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\u_decoder|WideOr2~0_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr2~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr2~2 .lut_mask = 16'h5101;
+defparam \u_decoder|WideOr2~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N24
+cycloneii_lcell_comb \u_decoder|WideOr8~1 (
+// Equation(s):
+// \u_decoder|WideOr8~1_combout  = (\letter_code_i~combout [1] & (!\letter_code_i~combout [0] & (\letter_code_i~combout [2] $ (!\letter_code_i~combout [4])))) # (!\letter_code_i~combout [1] & (\letter_code_i~combout [0] & (\letter_code_i~combout [2] & 
+// \letter_code_i~combout [4])))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr8~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr8~1 .lut_mask = 16'h6002;
+defparam \u_decoder|WideOr8~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N2
+cycloneii_lcell_comb \u_decoder|WideOr12~0 (
+// Equation(s):
+// \u_decoder|WideOr12~0_combout  = (\letter_code_i~combout [1] & (((\letter_code_i~combout [4] & !\letter_code_i~combout [3])) # (!\letter_code_i~combout [0]))) # (!\letter_code_i~combout [1] & (\letter_code_i~combout [0] & ((\letter_code_i~combout [4]) # 
+// (!\letter_code_i~combout [3]))))
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [1]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr12~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr12~0 .lut_mask = 16'h2BF0;
+defparam \u_decoder|WideOr12~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N24
+cycloneii_lcell_comb \u_decoder|WideOr12~1 (
+// Equation(s):
+// \u_decoder|WideOr12~1_combout  = (\letter_code_i~combout [3] & (\letter_code_i~combout [1] & ((\letter_code_i~combout [0]) # (!\letter_code_i~combout [4])))) # (!\letter_code_i~combout [3] & (!\letter_code_i~combout [4] & (!\letter_code_i~combout [1] & 
+// \letter_code_i~combout [0])))
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [1]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr12~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr12~1 .lut_mask = 16'hC140;
+defparam \u_decoder|WideOr12~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N26
+cycloneii_lcell_comb \u_decoder|WideOr12~2 (
+// Equation(s):
+// \u_decoder|WideOr12~2_combout  = (\letter_code_i~combout [2] & (((\u_decoder|WideOr12~0_combout )))) # (!\letter_code_i~combout [2] & (\u_decoder|WideOr12~1_combout  & ((!\letter_code_i~combout [5]))))
+
+	.dataa(\u_decoder|WideOr12~1_combout ),
+	.datab(\u_decoder|WideOr12~0_combout ),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [5]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr12~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr12~2 .lut_mask = 16'hC0CA;
+defparam \u_decoder|WideOr12~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N12
+cycloneii_lcell_comb \u_decoder|WideOr11~7 (
+// Equation(s):
+// \u_decoder|WideOr11~7_combout  = (!\letter_code_i~combout [1] & (!\letter_code_i~combout [3] & (!\letter_code_i~combout [2] & !\letter_code_i~combout [0])))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~7_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~7 .lut_mask = 16'h0001;
+defparam \u_decoder|WideOr11~7 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N22
+cycloneii_lcell_comb \u_decoder|WideOr12~3 (
+// Equation(s):
+// \u_decoder|WideOr12~3_combout  = (\u_decoder|WideOr12~2_combout ) # ((\letter_code_i~combout [5] & ((\letter_code_i~combout [4]) # (!\u_decoder|WideOr11~7_combout ))))
+
+	.dataa(\u_decoder|WideOr11~7_combout ),
+	.datab(\u_decoder|WideOr12~2_combout ),
+	.datac(\letter_code_i~combout [4]),
+	.datad(\letter_code_i~combout [5]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr12~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr12~3 .lut_mask = 16'hFDCC;
+defparam \u_decoder|WideOr12~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N10
+cycloneii_lcell_comb \u_decoder|WideOr14~1 (
+// Equation(s):
+// \u_decoder|WideOr14~1_combout  = (\letter_code_i~combout [0]) # ((\letter_code_i~combout [3] & (\letter_code_i~combout [1] & \letter_code_i~combout [2])) # (!\letter_code_i~combout [3] & ((\letter_code_i~combout [1]) # (\letter_code_i~combout [2]))))
+
+	.dataa(\letter_code_i~combout [3]),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr14~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr14~1 .lut_mask = 16'hFFD4;
+defparam \u_decoder|WideOr14~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N6
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[33]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[33]~feeder_combout  = \u_decoder|WideOr2~2_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr2~2_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[33]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[33]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[33]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N6
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[20]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[20]~feeder_combout  = \u_decoder|WideOr12~3_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr12~3_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[20]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[20]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[20]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: PIN_P2,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \clk~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\clk~combout ),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(clk));
+// synopsys translate_off
+defparam \clk~I .input_async_reset = "none";
+defparam \clk~I .input_power_up = "low";
+defparam \clk~I .input_register_mode = "none";
+defparam \clk~I .input_sync_reset = "none";
+defparam \clk~I .oe_async_reset = "none";
+defparam \clk~I .oe_power_up = "low";
+defparam \clk~I .oe_register_mode = "none";
+defparam \clk~I .oe_sync_reset = "none";
+defparam \clk~I .operation_mode = "input";
+defparam \clk~I .output_async_reset = "none";
+defparam \clk~I .output_power_up = "low";
+defparam \clk~I .output_register_mode = "none";
+defparam \clk~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: CLKCTRL_G3
+cycloneii_clkctrl \clk~clkctrl (
+	.ena(vcc),
+	.inclk({gnd,gnd,gnd,\clk~combout }),
+	.clkselect(2'b00),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.outclk(\clk~clkctrl_outclk ));
+// synopsys translate_off
+defparam \clk~clkctrl .clock_type = "global clock";
+defparam \clk~clkctrl .ena_register_mode = "none";
+// synopsys translate_on
+
+// Location: PIN_C11,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \letter_code_i[4]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\letter_code_i~combout [4]),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(letter_code_i[4]));
+// synopsys translate_off
+defparam \letter_code_i[4]~I .input_async_reset = "none";
+defparam \letter_code_i[4]~I .input_power_up = "low";
+defparam \letter_code_i[4]~I .input_register_mode = "none";
+defparam \letter_code_i[4]~I .input_sync_reset = "none";
+defparam \letter_code_i[4]~I .oe_async_reset = "none";
+defparam \letter_code_i[4]~I .oe_power_up = "low";
+defparam \letter_code_i[4]~I .oe_register_mode = "none";
+defparam \letter_code_i[4]~I .oe_sync_reset = "none";
+defparam \letter_code_i[4]~I .operation_mode = "input";
+defparam \letter_code_i[4]~I .output_async_reset = "none";
+defparam \letter_code_i[4]~I .output_power_up = "low";
+defparam \letter_code_i[4]~I .output_register_mode = "none";
+defparam \letter_code_i[4]~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: PIN_J11,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \letter_code_i[2]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\letter_code_i~combout [2]),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(letter_code_i[2]));
+// synopsys translate_off
+defparam \letter_code_i[2]~I .input_async_reset = "none";
+defparam \letter_code_i[2]~I .input_power_up = "low";
+defparam \letter_code_i[2]~I .input_register_mode = "none";
+defparam \letter_code_i[2]~I .input_sync_reset = "none";
+defparam \letter_code_i[2]~I .oe_async_reset = "none";
+defparam \letter_code_i[2]~I .oe_power_up = "low";
+defparam \letter_code_i[2]~I .oe_register_mode = "none";
+defparam \letter_code_i[2]~I .oe_sync_reset = "none";
+defparam \letter_code_i[2]~I .operation_mode = "input";
+defparam \letter_code_i[2]~I .output_async_reset = "none";
+defparam \letter_code_i[2]~I .output_power_up = "low";
+defparam \letter_code_i[2]~I .output_register_mode = "none";
+defparam \letter_code_i[2]~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: PIN_F12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \letter_code_i[1]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\letter_code_i~combout [1]),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(letter_code_i[1]));
+// synopsys translate_off
+defparam \letter_code_i[1]~I .input_async_reset = "none";
+defparam \letter_code_i[1]~I .input_power_up = "low";
+defparam \letter_code_i[1]~I .input_register_mode = "none";
+defparam \letter_code_i[1]~I .input_sync_reset = "none";
+defparam \letter_code_i[1]~I .oe_async_reset = "none";
+defparam \letter_code_i[1]~I .oe_power_up = "low";
+defparam \letter_code_i[1]~I .oe_register_mode = "none";
+defparam \letter_code_i[1]~I .oe_sync_reset = "none";
+defparam \letter_code_i[1]~I .operation_mode = "input";
+defparam \letter_code_i[1]~I .output_async_reset = "none";
+defparam \letter_code_i[1]~I .output_power_up = "low";
+defparam \letter_code_i[1]~I .output_register_mode = "none";
+defparam \letter_code_i[1]~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: PIN_B11,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \letter_code_i[0]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\letter_code_i~combout [0]),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(letter_code_i[0]));
+// synopsys translate_off
+defparam \letter_code_i[0]~I .input_async_reset = "none";
+defparam \letter_code_i[0]~I .input_power_up = "low";
+defparam \letter_code_i[0]~I .input_register_mode = "none";
+defparam \letter_code_i[0]~I .input_sync_reset = "none";
+defparam \letter_code_i[0]~I .oe_async_reset = "none";
+defparam \letter_code_i[0]~I .oe_power_up = "low";
+defparam \letter_code_i[0]~I .oe_register_mode = "none";
+defparam \letter_code_i[0]~I .oe_sync_reset = "none";
+defparam \letter_code_i[0]~I .operation_mode = "input";
+defparam \letter_code_i[0]~I .output_async_reset = "none";
+defparam \letter_code_i[0]~I .output_power_up = "low";
+defparam \letter_code_i[0]~I .output_register_mode = "none";
+defparam \letter_code_i[0]~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N14
+cycloneii_lcell_comb \u_decoder|WideOr0~1 (
+// Equation(s):
+// \u_decoder|WideOr0~1_combout  = (\letter_code_i~combout [2] & (((!\letter_code_i~combout [0]) # (!\letter_code_i~combout [1])))) # (!\letter_code_i~combout [2] & (\letter_code_i~combout [1] $ (((!\letter_code_i~combout [3] & \letter_code_i~combout 
+// [0])))))
+
+	.dataa(\letter_code_i~combout [3]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [1]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr0~1 .lut_mask = 16'h2DFC;
+defparam \u_decoder|WideOr0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: PIN_B12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \letter_code_i[5]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\letter_code_i~combout [5]),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(letter_code_i[5]));
+// synopsys translate_off
+defparam \letter_code_i[5]~I .input_async_reset = "none";
+defparam \letter_code_i[5]~I .input_power_up = "low";
+defparam \letter_code_i[5]~I .input_register_mode = "none";
+defparam \letter_code_i[5]~I .input_sync_reset = "none";
+defparam \letter_code_i[5]~I .oe_async_reset = "none";
+defparam \letter_code_i[5]~I .oe_power_up = "low";
+defparam \letter_code_i[5]~I .oe_register_mode = "none";
+defparam \letter_code_i[5]~I .oe_sync_reset = "none";
+defparam \letter_code_i[5]~I .operation_mode = "input";
+defparam \letter_code_i[5]~I .output_async_reset = "none";
+defparam \letter_code_i[5]~I .output_power_up = "low";
+defparam \letter_code_i[5]~I .output_register_mode = "none";
+defparam \letter_code_i[5]~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N0
+cycloneii_lcell_comb \u_decoder|WideOr0~2 (
+// Equation(s):
+// \u_decoder|WideOr0~2_combout  = (\letter_code_i~combout [5]) # ((\letter_code_i~combout [4] & ((!\u_decoder|WideOr0~1_combout ))) # (!\letter_code_i~combout [4] & (\u_decoder|WideOr0~0_combout )))
+
+	.dataa(\u_decoder|WideOr0~0_combout ),
+	.datab(\letter_code_i~combout [4]),
+	.datac(\u_decoder|WideOr0~1_combout ),
+	.datad(\letter_code_i~combout [5]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr0~2 .lut_mask = 16'hFF2E;
+defparam \u_decoder|WideOr0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N8
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[37]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[37]~feeder_combout  = \u_decoder|WideOr0~2_combout 
+
+	.dataa(vcc),
+	.datab(\u_decoder|WideOr0~2_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[37]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[37]~feeder .lut_mask = 16'hCCCC;
+defparam \u_shift|letter_morse_code_reg[37]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N0
+cycloneii_lcell_comb \u_decoder|WideOr11~0 (
+// Equation(s):
+// \u_decoder|WideOr11~0_combout  = (!\letter_code_i~combout [0] & (!\letter_code_i~combout [5] & (!\letter_code_i~combout [4] & \letter_code_i~combout [2])))
+
+	.dataa(\letter_code_i~combout [0]),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\letter_code_i~combout [4]),
+	.datad(\letter_code_i~combout [2]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~0 .lut_mask = 16'h0100;
+defparam \u_decoder|WideOr11~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: PIN_G12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \letter_code_i[3]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\letter_code_i~combout [3]),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(letter_code_i[3]));
+// synopsys translate_off
+defparam \letter_code_i[3]~I .input_async_reset = "none";
+defparam \letter_code_i[3]~I .input_power_up = "low";
+defparam \letter_code_i[3]~I .input_register_mode = "none";
+defparam \letter_code_i[3]~I .input_sync_reset = "none";
+defparam \letter_code_i[3]~I .oe_async_reset = "none";
+defparam \letter_code_i[3]~I .oe_power_up = "low";
+defparam \letter_code_i[3]~I .oe_register_mode = "none";
+defparam \letter_code_i[3]~I .oe_sync_reset = "none";
+defparam \letter_code_i[3]~I .operation_mode = "input";
+defparam \letter_code_i[3]~I .output_async_reset = "none";
+defparam \letter_code_i[3]~I .output_power_up = "low";
+defparam \letter_code_i[3]~I .output_register_mode = "none";
+defparam \letter_code_i[3]~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N18
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~19 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~19_combout  = (!\u_fsm|current_state.IDLE~regout  & (((\letter_code_i~combout [3]) # (\letter_code_i~combout [1])) # (!\u_decoder|WideOr11~0_combout )))
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(\u_decoder|WideOr11~0_combout ),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [1]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~19_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~19 .lut_mask = 16'h5551;
+defparam \u_shift|letter_morse_code_reg~19 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N22
+cycloneii_lcell_comb \u_decoder|WideOr1~0 (
+// Equation(s):
+// \u_decoder|WideOr1~0_combout  = (\letter_code_i~combout [2] & (((\letter_code_i~combout [3] & !\letter_code_i~combout [1])) # (!\letter_code_i~combout [0]))) # (!\letter_code_i~combout [2] & ((\letter_code_i~combout [0] & (!\letter_code_i~combout [3])) # 
+// (!\letter_code_i~combout [0] & ((\letter_code_i~combout [1])))))
+
+	.dataa(\letter_code_i~combout [3]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [1]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr1~0 .lut_mask = 16'h19FC;
+defparam \u_decoder|WideOr1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N24
+cycloneii_lcell_comb \u_decoder|WideOr1~1 (
+// Equation(s):
+// \u_decoder|WideOr1~1_combout  = (\letter_code_i~combout [5]) # ((\letter_code_i~combout [4] & ((!\u_decoder|WideOr0~1_combout ))) # (!\letter_code_i~combout [4] & (\u_decoder|WideOr1~0_combout )))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr1~0_combout ),
+	.datac(\u_decoder|WideOr0~1_combout ),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr1~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr1~1 .lut_mask = 16'hAFEE;
+defparam \u_decoder|WideOr1~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N0
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[36]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[36]~feeder_combout  = \u_decoder|WideOr1~1_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr1~1_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[36]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[36]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[36]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N20
+cycloneii_lcell_comb \u_decoder|WideOr3~0 (
+// Equation(s):
+// \u_decoder|WideOr3~0_combout  = (\letter_code_i~combout [0] & ((\letter_code_i~combout [3] $ (!\letter_code_i~combout [4])))) # (!\letter_code_i~combout [0] & ((\letter_code_i~combout [1] & ((!\letter_code_i~combout [4]) # (!\letter_code_i~combout [3]))) 
+// # (!\letter_code_i~combout [1] & ((\letter_code_i~combout [4])))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr3~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr3~0 .lut_mask = 16'hD32E;
+defparam \u_decoder|WideOr3~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N30
+cycloneii_lcell_comb \u_decoder|WideOr2~0 (
+// Equation(s):
+// \u_decoder|WideOr2~0_combout  = (\letter_code_i~combout [1] & ((\letter_code_i~combout [0] & (\letter_code_i~combout [3] & !\letter_code_i~combout [4])) # (!\letter_code_i~combout [0] & (!\letter_code_i~combout [3] & \letter_code_i~combout [4]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr2~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr2~0 .lut_mask = 16'h0280;
+defparam \u_decoder|WideOr2~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N18
+cycloneii_lcell_comb \u_decoder|WideOr3~1 (
+// Equation(s):
+// \u_decoder|WideOr3~1_combout  = (!\letter_code_i~combout [5] & ((\letter_code_i~combout [2] & ((\u_decoder|WideOr2~0_combout ))) # (!\letter_code_i~combout [2] & (!\u_decoder|WideOr3~0_combout ))))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\u_decoder|WideOr3~0_combout ),
+	.datad(\u_decoder|WideOr2~0_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr3~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr3~1 .lut_mask = 16'h4501;
+defparam \u_decoder|WideOr3~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N12
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[32]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[32]~feeder_combout  = \u_decoder|WideOr3~1_combout 
+
+	.dataa(vcc),
+	.datab(\u_decoder|WideOr3~1_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[32]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[32]~feeder .lut_mask = 16'hCCCC;
+defparam \u_shift|letter_morse_code_reg[32]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N0
+cycloneii_lcell_comb \u_decoder|WideOr6~0 (
+// Equation(s):
+// \u_decoder|WideOr6~0_combout  = (\letter_code_i~combout [2] & (((!\letter_code_i~combout [0] & !\letter_code_i~combout [4])))) # (!\letter_code_i~combout [2] & (\letter_code_i~combout [4] & (\letter_code_i~combout [3] $ (!\letter_code_i~combout [0]))))
+
+	.dataa(\letter_code_i~combout [2]),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [0]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr6~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr6~0 .lut_mask = 16'h410A;
+defparam \u_decoder|WideOr6~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N6
+cycloneii_lcell_comb \u_decoder|WideOr6~1 (
+// Equation(s):
+// \u_decoder|WideOr6~1_combout  = (\letter_code_i~combout [2] & (\letter_code_i~combout [4] $ (((!\letter_code_i~combout [3] & !\letter_code_i~combout [0]))))) # (!\letter_code_i~combout [2] & ((\letter_code_i~combout [3] & ((!\letter_code_i~combout [4]) # 
+// (!\letter_code_i~combout [0]))) # (!\letter_code_i~combout [3] & (\letter_code_i~combout [0]))))
+
+	.dataa(\letter_code_i~combout [2]),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [0]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr6~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr6~1 .lut_mask = 16'hBC56;
+defparam \u_decoder|WideOr6~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N8
+cycloneii_lcell_comb \u_decoder|WideOr6~2 (
+// Equation(s):
+// \u_decoder|WideOr6~2_combout  = (\letter_code_i~combout [5]) # ((\letter_code_i~combout [1] & (\u_decoder|WideOr6~0_combout )) # (!\letter_code_i~combout [1] & ((!\u_decoder|WideOr6~1_combout ))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\u_decoder|WideOr6~0_combout ),
+	.datac(\letter_code_i~combout [5]),
+	.datad(\u_decoder|WideOr6~1_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr6~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr6~2 .lut_mask = 16'hF8FD;
+defparam \u_decoder|WideOr6~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N6
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[28]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[28]~feeder_combout  = \u_decoder|WideOr6~2_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr6~2_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[28]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[28]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[28]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N30
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~29 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~29_combout  = (\u_fsm|current_state.IDLE~regout  & (\u_shift|letter_morse_code_reg [24])) # (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [4])))
+
+	.dataa(\u_shift|letter_morse_code_reg [24]),
+	.datab(\letter_code_i~combout [4]),
+	.datac(vcc),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~29_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~29 .lut_mask = 16'hAACC;
+defparam \u_shift|letter_morse_code_reg~29 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N16
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~25 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~25_combout  = (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [5]) # ((\u_decoder|WideOr7~0_combout  & !\letter_code_i~combout [4]))))
+
+	.dataa(\u_decoder|WideOr7~0_combout ),
+	.datab(\letter_code_i~combout [4]),
+	.datac(\letter_code_i~combout [5]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~25_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~25 .lut_mask = 16'h00F2;
+defparam \u_shift|letter_morse_code_reg~25 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N28
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~30 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~30_combout  = (\u_shift|letter_morse_code_reg~25_combout ) # ((\u_shift|letter_morse_code_reg~29_combout  & ((\u_shift|letter_morse_code_reg~26_combout ) # (\u_fsm|current_state.IDLE~regout ))))
+
+	.dataa(\u_shift|letter_morse_code_reg~26_combout ),
+	.datab(\u_fsm|current_state.IDLE~regout ),
+	.datac(\u_shift|letter_morse_code_reg~29_combout ),
+	.datad(\u_shift|letter_morse_code_reg~25_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~30_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~30 .lut_mask = 16'hFFE0;
+defparam \u_shift|letter_morse_code_reg~30 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: PIN_P1,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \rst_n~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\rst_n~combout ),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(rst_n));
+// synopsys translate_off
+defparam \rst_n~I .input_async_reset = "none";
+defparam \rst_n~I .input_power_up = "low";
+defparam \rst_n~I .input_register_mode = "none";
+defparam \rst_n~I .input_sync_reset = "none";
+defparam \rst_n~I .oe_async_reset = "none";
+defparam \rst_n~I .oe_power_up = "low";
+defparam \rst_n~I .oe_register_mode = "none";
+defparam \rst_n~I .oe_sync_reset = "none";
+defparam \rst_n~I .operation_mode = "input";
+defparam \rst_n~I .output_async_reset = "none";
+defparam \rst_n~I .output_power_up = "low";
+defparam \rst_n~I .output_register_mode = "none";
+defparam \rst_n~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: CLKCTRL_G1
+cycloneii_clkctrl \rst_n~clkctrl (
+	.ena(vcc),
+	.inclk({gnd,gnd,gnd,\rst_n~combout }),
+	.clkselect(2'b00),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.outclk(\rst_n~clkctrl_outclk ));
+// synopsys translate_off
+defparam \rst_n~clkctrl .clock_type = "global clock";
+defparam \rst_n~clkctrl .ena_register_mode = "none";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N6
+cycloneii_lcell_comb \u_counter|Add0~0 (
+// Equation(s):
+// \u_counter|Add0~0_combout  = \u_counter|count_reg [0] $ (VCC)
+// \u_counter|Add0~1  = CARRY(\u_counter|count_reg [0])
+
+	.dataa(\u_counter|count_reg [0]),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_counter|Add0~0_combout ),
+	.cout(\u_counter|Add0~1 ));
+// synopsys translate_off
+defparam \u_counter|Add0~0 .lut_mask = 16'h55AA;
+defparam \u_counter|Add0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N8
+cycloneii_lcell_comb \u_counter|Add0~2 (
+// Equation(s):
+// \u_counter|Add0~2_combout  = (\u_counter|count_reg [1] & (!\u_counter|Add0~1 )) # (!\u_counter|count_reg [1] & ((\u_counter|Add0~1 ) # (GND)))
+// \u_counter|Add0~3  = CARRY((!\u_counter|Add0~1 ) # (!\u_counter|count_reg [1]))
+
+	.dataa(\u_counter|count_reg [1]),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(\u_counter|Add0~1 ),
+	.combout(\u_counter|Add0~2_combout ),
+	.cout(\u_counter|Add0~3 ));
+// synopsys translate_off
+defparam \u_counter|Add0~2 .lut_mask = 16'h5A5F;
+defparam \u_counter|Add0~2 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N10
+cycloneii_lcell_comb \u_counter|Add0~4 (
+// Equation(s):
+// \u_counter|Add0~4_combout  = (\u_counter|count_reg [2] & (\u_counter|Add0~3  $ (GND))) # (!\u_counter|count_reg [2] & (!\u_counter|Add0~3  & VCC))
+// \u_counter|Add0~5  = CARRY((\u_counter|count_reg [2] & !\u_counter|Add0~3 ))
+
+	.dataa(\u_counter|count_reg [2]),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(\u_counter|Add0~3 ),
+	.combout(\u_counter|Add0~4_combout ),
+	.cout(\u_counter|Add0~5 ));
+// synopsys translate_off
+defparam \u_counter|Add0~4 .lut_mask = 16'hA50A;
+defparam \u_counter|Add0~4 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N14
+cycloneii_lcell_comb \u_counter|Add0~8 (
+// Equation(s):
+// \u_counter|Add0~8_combout  = (\u_counter|count_reg [4] & (\u_counter|Add0~7  $ (GND))) # (!\u_counter|count_reg [4] & (!\u_counter|Add0~7  & VCC))
+// \u_counter|Add0~9  = CARRY((\u_counter|count_reg [4] & !\u_counter|Add0~7 ))
+
+	.dataa(vcc),
+	.datab(\u_counter|count_reg [4]),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(\u_counter|Add0~7 ),
+	.combout(\u_counter|Add0~8_combout ),
+	.cout(\u_counter|Add0~9 ));
+// synopsys translate_off
+defparam \u_counter|Add0~8 .lut_mask = 16'hC30C;
+defparam \u_counter|Add0~8 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N4
+cycloneii_lcell_comb \u_counter|count_reg~1 (
+// Equation(s):
+// \u_counter|count_reg~1_combout  = (\u_counter|Add0~8_combout  & ((\u_counter|count_reg [2]) # ((\u_counter|count_reg [1]) # (!\u_counter|Equal0~0_combout ))))
+
+	.dataa(\u_counter|count_reg [2]),
+	.datab(\u_counter|Equal0~0_combout ),
+	.datac(\u_counter|count_reg [1]),
+	.datad(\u_counter|Add0~8_combout ),
+	.cin(gnd),
+	.combout(\u_counter|count_reg~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_counter|count_reg~1 .lut_mask = 16'hFB00;
+defparam \u_counter|count_reg~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: PIN_C13,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \start_i~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\start_i~combout ),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(start_i));
+// synopsys translate_off
+defparam \start_i~I .input_async_reset = "none";
+defparam \start_i~I .input_power_up = "low";
+defparam \start_i~I .input_register_mode = "none";
+defparam \start_i~I .input_sync_reset = "none";
+defparam \start_i~I .oe_async_reset = "none";
+defparam \start_i~I .oe_power_up = "low";
+defparam \start_i~I .oe_register_mode = "none";
+defparam \start_i~I .oe_sync_reset = "none";
+defparam \start_i~I .operation_mode = "input";
+defparam \start_i~I .output_async_reset = "none";
+defparam \start_i~I .output_power_up = "low";
+defparam \start_i~I .output_register_mode = "none";
+defparam \start_i~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y35_N29
+cycloneii_lcell_ff start_i_1d(
+	.clk(\clk~clkctrl_outclk ),
+	.datain(gnd),
+	.sdata(\start_i~combout ),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\start_i_1d~regout ));
+
+// Location: LCCOMB_X31_Y35_N22
+cycloneii_lcell_comb \u_fsm|enable_i (
+// Equation(s):
+// \u_fsm|enable_i~combout  = (\u_fsm|current_state.IDLE~regout ) # ((\start_i~combout  & !\start_i_1d~regout ))
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(\start_i~combout ),
+	.datac(\start_i_1d~regout ),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_fsm|enable_i~combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|enable_i .lut_mask = 16'hAEAE;
+defparam \u_fsm|enable_i .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y35_N5
+cycloneii_lcell_ff \u_counter|count_reg[4] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_counter|count_reg~1_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|enable_i~combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_counter|count_reg [4]));
+
+// Location: LCCOMB_X31_Y35_N16
+cycloneii_lcell_comb \u_counter|Add0~10 (
+// Equation(s):
+// \u_counter|Add0~10_combout  = \u_counter|Add0~9  $ (\u_counter|count_reg [5])
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_counter|count_reg [5]),
+	.cin(\u_counter|Add0~9 ),
+	.combout(\u_counter|Add0~10_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_counter|Add0~10 .lut_mask = 16'h0FF0;
+defparam \u_counter|Add0~10 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y35_N11
+cycloneii_lcell_ff \u_counter|count_reg[2] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_counter|Add0~4_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|enable_i~combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_counter|count_reg [2]));
+
+// Location: LCCOMB_X31_Y35_N26
+cycloneii_lcell_comb \u_counter|count_reg~0 (
+// Equation(s):
+// \u_counter|count_reg~0_combout  = (\u_counter|Add0~10_combout  & ((\u_counter|count_reg [1]) # ((\u_counter|count_reg [2]) # (!\u_counter|Equal0~0_combout ))))
+
+	.dataa(\u_counter|count_reg [1]),
+	.datab(\u_counter|Equal0~0_combout ),
+	.datac(\u_counter|Add0~10_combout ),
+	.datad(\u_counter|count_reg [2]),
+	.cin(gnd),
+	.combout(\u_counter|count_reg~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_counter|count_reg~0 .lut_mask = 16'hF0B0;
+defparam \u_counter|count_reg~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y35_N27
+cycloneii_lcell_ff \u_counter|count_reg[5] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_counter|count_reg~0_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|enable_i~combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_counter|count_reg [5]));
+
+// Location: LCFF_X31_Y35_N7
+cycloneii_lcell_ff \u_counter|count_reg[0] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_counter|Add0~0_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|enable_i~combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_counter|count_reg [0]));
+
+// Location: LCCOMB_X31_Y35_N2
+cycloneii_lcell_comb \u_counter|Equal0~0 (
+// Equation(s):
+// \u_counter|Equal0~0_combout  = (!\u_counter|count_reg [3] & (\u_counter|count_reg [5] & (\u_counter|count_reg [4] & \u_counter|count_reg [0])))
+
+	.dataa(\u_counter|count_reg [3]),
+	.datab(\u_counter|count_reg [5]),
+	.datac(\u_counter|count_reg [4]),
+	.datad(\u_counter|count_reg [0]),
+	.cin(gnd),
+	.combout(\u_counter|Equal0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_counter|Equal0~0 .lut_mask = 16'h4000;
+defparam \u_counter|Equal0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N20
+cycloneii_lcell_comb \u_counter|count_reg~2 (
+// Equation(s):
+// \u_counter|count_reg~2_combout  = (\u_counter|Add0~2_combout  & ((\u_counter|count_reg [2]) # ((\u_counter|count_reg [1]) # (!\u_counter|Equal0~0_combout ))))
+
+	.dataa(\u_counter|count_reg [2]),
+	.datab(\u_counter|Add0~2_combout ),
+	.datac(\u_counter|count_reg [1]),
+	.datad(\u_counter|Equal0~0_combout ),
+	.cin(gnd),
+	.combout(\u_counter|count_reg~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_counter|count_reg~2 .lut_mask = 16'hC8CC;
+defparam \u_counter|count_reg~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y35_N21
+cycloneii_lcell_ff \u_counter|count_reg[1] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_counter|count_reg~2_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|enable_i~combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_counter|count_reg [1]));
+
+// Location: LCCOMB_X31_Y35_N24
+cycloneii_lcell_comb \u_counter|Equal0~1 (
+// Equation(s):
+// \u_counter|Equal0~1_combout  = (!\u_counter|count_reg [2] & (!\u_counter|count_reg [1] & \u_counter|Equal0~0_combout ))
+
+	.dataa(\u_counter|count_reg [2]),
+	.datab(vcc),
+	.datac(\u_counter|count_reg [1]),
+	.datad(\u_counter|Equal0~0_combout ),
+	.cin(gnd),
+	.combout(\u_counter|Equal0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_counter|Equal0~1 .lut_mask = 16'h0500;
+defparam \u_counter|Equal0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N28
+cycloneii_lcell_comb \u_decoder|WideOr20~0 (
+// Equation(s):
+// \u_decoder|WideOr20~0_combout  = (\letter_code_i~combout [0] & (!\letter_code_i~combout [1] & (!\letter_code_i~combout [2] & !\letter_code_i~combout [4])))
+
+	.dataa(\letter_code_i~combout [0]),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr20~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr20~0 .lut_mask = 16'h0002;
+defparam \u_decoder|WideOr20~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N4
+cycloneii_lcell_comb \u_decoder|WideOr18~0 (
+// Equation(s):
+// \u_decoder|WideOr18~0_combout  = (\letter_code_i~combout [1] & (((\letter_code_i~combout [2]) # (!\letter_code_i~combout [0])) # (!\letter_code_i~combout [3]))) # (!\letter_code_i~combout [1] & ((\letter_code_i~combout [0]) # ((!\letter_code_i~combout [3] 
+// & \letter_code_i~combout [2]))))
+
+	.dataa(\letter_code_i~combout [3]),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr18~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr18~0 .lut_mask = 16'hF7DC;
+defparam \u_decoder|WideOr18~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N14
+cycloneii_lcell_comb \u_decoder|WideOr18~1 (
+// Equation(s):
+// \u_decoder|WideOr18~1_combout  = (\u_decoder|WideOr20~0_combout  & ((\letter_code_i~combout [3]) # ((!\u_decoder|WideOr18~0_combout  & \letter_code_i~combout [4])))) # (!\u_decoder|WideOr20~0_combout  & (!\u_decoder|WideOr18~0_combout  & 
+// ((\letter_code_i~combout [4]))))
+
+	.dataa(\u_decoder|WideOr20~0_combout ),
+	.datab(\u_decoder|WideOr18~0_combout ),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr18~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr18~1 .lut_mask = 16'hB3A0;
+defparam \u_decoder|WideOr18~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N18
+cycloneii_lcell_comb \u_decoder|WideOr18~2 (
+// Equation(s):
+// \u_decoder|WideOr18~2_combout  = (\u_decoder|WideOr18~1_combout ) # ((\letter_code_i~combout [5] & !\u_decoder|WideOr20~0_combout ))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr20~0_combout ),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr18~1_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr18~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr18~2 .lut_mask = 16'hFF22;
+defparam \u_decoder|WideOr18~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N28
+cycloneii_lcell_comb \u_decoder|WideOr21~0 (
+// Equation(s):
+// \u_decoder|WideOr21~0_combout  = (\letter_code_i~combout [4] & (\letter_code_i~combout [1] & \letter_code_i~combout [3]))
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr21~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr21~0 .lut_mask = 16'h8080;
+defparam \u_decoder|WideOr21~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N10
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~36 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~36_combout  = (\letter_code_i~combout [5] & ((\letter_code_i~combout [4]) # ((\u_decoder|WideOr21~0_combout  & !\letter_code_i~combout [2])))) # (!\letter_code_i~combout [5] & (\u_decoder|WideOr21~0_combout  & 
+// (!\letter_code_i~combout [2])))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr21~0_combout ),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~36_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~36 .lut_mask = 16'hAE0C;
+defparam \u_shift|letter_morse_code_reg~36 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N10
+cycloneii_lcell_comb \u_decoder|WideOr21~2 (
+// Equation(s):
+// \u_decoder|WideOr21~2_combout  = (\u_decoder|WideOr21~0_combout  & (!\letter_code_i~combout [2] & !\letter_code_i~combout [5]))
+
+	.dataa(\u_decoder|WideOr21~0_combout ),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [5]),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr21~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr21~2 .lut_mask = 16'h0202;
+defparam \u_decoder|WideOr21~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N8
+cycloneii_lcell_comb \u_decoder|WideOr20~1 (
+// Equation(s):
+// \u_decoder|WideOr20~1_combout  = (\u_decoder|WideOr21~2_combout ) # ((\u_decoder|WideOr20~0_combout  & (!\letter_code_i~combout [3] & \letter_code_i~combout [5])))
+
+	.dataa(\u_decoder|WideOr20~0_combout ),
+	.datab(\u_decoder|WideOr21~2_combout ),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [5]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr20~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr20~1 .lut_mask = 16'hCECC;
+defparam \u_decoder|WideOr20~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N8
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[8]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[8]~feeder_combout  = \u_decoder|WideOr20~1_combout 
+
+	.dataa(vcc),
+	.datab(\u_decoder|WideOr20~1_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[8]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[8]~feeder .lut_mask = 16'hCCCC;
+defparam \u_shift|letter_morse_code_reg[8]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N4
+cycloneii_lcell_comb \u_decoder|WideOr21~1 (
+// Equation(s):
+// \u_decoder|WideOr21~1_combout  = (!\letter_code_i~combout [5] & (\u_decoder|WideOr21~0_combout  & (!\letter_code_i~combout [2] & !\letter_code_i~combout [0])))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr21~0_combout ),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr21~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr21~1 .lut_mask = 16'h0004;
+defparam \u_decoder|WideOr21~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N8
+cycloneii_lcell_comb \u_decoder|WideOr11~1 (
+// Equation(s):
+// \u_decoder|WideOr11~1_combout  = (!\letter_code_i~combout [2] & (!\letter_code_i~combout [3] & !\letter_code_i~combout [1]))
+
+	.dataa(vcc),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [1]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~1 .lut_mask = 16'h0003;
+defparam \u_decoder|WideOr11~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N16
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~39 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~39_combout  = ((\u_fsm|current_state.IDLE~regout ) # ((!\letter_code_i~combout [4] & \u_decoder|WideOr11~1_combout ))) # (!\letter_code_i~combout [5])
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\u_decoder|WideOr11~1_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~39_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~39 .lut_mask = 16'hFF73;
+defparam \u_shift|letter_morse_code_reg~39 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N2
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~40 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~40_combout  = ((\u_fsm|current_state.IDLE~regout  & (\u_shift|letter_morse_code_reg [5])) # (!\u_fsm|current_state.IDLE~regout  & ((\u_decoder|WideOr21~1_combout )))) # (!\u_shift|letter_morse_code_reg~39_combout )
+
+	.dataa(\u_shift|letter_morse_code_reg [5]),
+	.datab(\u_decoder|WideOr21~1_combout ),
+	.datac(\u_shift|letter_morse_code_reg~39_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~40_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~40 .lut_mask = 16'hAFCF;
+defparam \u_shift|letter_morse_code_reg~40 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N3
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[7] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~40_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [7]));
+
+// Location: LCCOMB_X31_Y34_N20
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~41 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~41_combout  = ((\u_fsm|current_state.IDLE~regout  & ((\u_shift|letter_morse_code_reg [7]))) # (!\u_fsm|current_state.IDLE~regout  & (\u_decoder|WideOr21~1_combout ))) # (!\u_shift|letter_morse_code_reg~39_combout )
+
+	.dataa(\u_shift|letter_morse_code_reg~39_combout ),
+	.datab(\u_decoder|WideOr21~1_combout ),
+	.datac(\u_shift|letter_morse_code_reg [7]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~41_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~41 .lut_mask = 16'hF5DD;
+defparam \u_shift|letter_morse_code_reg~41 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N21
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[6] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~41_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [6]));
+
+// Location: LCFF_X31_Y34_N9
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[8] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[8]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [6]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [8]));
+
+// Location: LCCOMB_X30_Y34_N16
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~38 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~38_combout  = (\u_fsm|current_state.IDLE~regout  & (((\u_shift|letter_morse_code_reg [8])))) # (!\u_fsm|current_state.IDLE~regout  & ((\u_decoder|WideOr11~2_combout ) # ((\u_shift|letter_morse_code_reg~36_combout ))))
+
+	.dataa(\u_decoder|WideOr11~2_combout ),
+	.datab(\u_shift|letter_morse_code_reg~36_combout ),
+	.datac(\u_shift|letter_morse_code_reg [8]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~38_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~38 .lut_mask = 16'hF0EE;
+defparam \u_shift|letter_morse_code_reg~38 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y34_N17
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[10] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~38_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [10]));
+
+// Location: LCFF_X29_Y34_N19
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[12] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_decoder|WideOr18~2_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [10]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [12]));
+
+// Location: LCCOMB_X31_Y34_N22
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[13]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[13]~feeder_combout  = \u_decoder|WideOr17~1_combout 
+
+	.dataa(\u_decoder|WideOr17~1_combout ),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[13]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[13]~feeder .lut_mask = 16'hAAAA;
+defparam \u_shift|letter_morse_code_reg[13]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N12
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[9]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[9]~feeder_combout  = \u_decoder|WideOr21~1_combout 
+
+	.dataa(vcc),
+	.datab(\u_decoder|WideOr21~1_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[9]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[9]~feeder .lut_mask = 16'hCCCC;
+defparam \u_shift|letter_morse_code_reg[9]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N13
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[9] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[9]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [7]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [9]));
+
+// Location: LCCOMB_X30_Y34_N10
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~37 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~37_combout  = (\u_fsm|current_state.IDLE~regout  & (((\u_shift|letter_morse_code_reg [9])))) # (!\u_fsm|current_state.IDLE~regout  & ((\u_decoder|WideOr11~2_combout ) # ((\u_shift|letter_morse_code_reg~36_combout ))))
+
+	.dataa(\u_decoder|WideOr11~2_combout ),
+	.datab(\u_shift|letter_morse_code_reg~36_combout ),
+	.datac(\u_shift|letter_morse_code_reg [9]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~37_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~37 .lut_mask = 16'hF0EE;
+defparam \u_shift|letter_morse_code_reg~37 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y34_N11
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[11] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~37_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [11]));
+
+// Location: LCFF_X31_Y34_N23
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[13] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[13]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [11]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [13]));
+
+// Location: LCCOMB_X30_Y34_N14
+cycloneii_lcell_comb \u_shift|Equal0~5 (
+// Equation(s):
+// \u_shift|Equal0~5_combout  = (!\u_shift|letter_morse_code_reg [9] & (!\u_shift|letter_morse_code_reg [12] & (!\u_shift|letter_morse_code_reg [8] & !\u_shift|letter_morse_code_reg [13])))
+
+	.dataa(\u_shift|letter_morse_code_reg [9]),
+	.datab(\u_shift|letter_morse_code_reg [12]),
+	.datac(\u_shift|letter_morse_code_reg [8]),
+	.datad(\u_shift|letter_morse_code_reg [13]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~5 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N30
+cycloneii_lcell_comb \u_decoder|WideOr16~0 (
+// Equation(s):
+// \u_decoder|WideOr16~0_combout  = (\letter_code_i~combout [1] & (((\letter_code_i~combout [2]) # (!\letter_code_i~combout [3])))) # (!\letter_code_i~combout [1] & ((\letter_code_i~combout [0]) # ((\letter_code_i~combout [2] & !\letter_code_i~combout 
+// [3]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [3]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr16~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr16~0 .lut_mask = 16'hE4FE;
+defparam \u_decoder|WideOr16~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N18
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~51 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~51_combout  = (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [5]) # ((!\u_decoder|WideOr16~0_combout  & \letter_code_i~combout [4]))))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr16~0_combout ),
+	.datac(\u_fsm|current_state.IDLE~regout ),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~51_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~51 .lut_mask = 16'h0B0A;
+defparam \u_shift|letter_morse_code_reg~51 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N22
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~33 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~33_combout  = (\u_decoder|WideOr20~0_combout  & (\letter_code_i~combout [3] & !\u_fsm|current_state.IDLE~regout ))
+
+	.dataa(\u_decoder|WideOr20~0_combout ),
+	.datab(vcc),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~33_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~33 .lut_mask = 16'h00A0;
+defparam \u_shift|letter_morse_code_reg~33 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N4
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~35 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~35_combout  = (\u_shift|letter_morse_code_reg~51_combout ) # ((\u_shift|letter_morse_code_reg~33_combout ) # ((\u_fsm|current_state.IDLE~regout  & \u_shift|letter_morse_code_reg [12])))
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(\u_shift|letter_morse_code_reg [12]),
+	.datac(\u_shift|letter_morse_code_reg~51_combout ),
+	.datad(\u_shift|letter_morse_code_reg~33_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~35_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~35 .lut_mask = 16'hFFF8;
+defparam \u_shift|letter_morse_code_reg~35 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y34_N5
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[14] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~35_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [14]));
+
+// Location: LCCOMB_X30_Y34_N2
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~34 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~34_combout  = (\u_shift|letter_morse_code_reg~51_combout ) # ((\u_shift|letter_morse_code_reg~33_combout ) # ((\u_shift|letter_morse_code_reg [13] & \u_fsm|current_state.IDLE~regout )))
+
+	.dataa(\u_shift|letter_morse_code_reg~51_combout ),
+	.datab(\u_shift|letter_morse_code_reg [13]),
+	.datac(\u_fsm|current_state.IDLE~regout ),
+	.datad(\u_shift|letter_morse_code_reg~33_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~34_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~34 .lut_mask = 16'hFFEA;
+defparam \u_shift|letter_morse_code_reg~34 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y34_N3
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[15] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~34_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [15]));
+
+// Location: LCCOMB_X30_Y34_N26
+cycloneii_lcell_comb \u_shift|Equal0~3 (
+// Equation(s):
+// \u_shift|Equal0~3_combout  = (!\u_shift|letter_morse_code_reg [11] & (!\u_shift|letter_morse_code_reg [14] & (!\u_shift|letter_morse_code_reg [10] & !\u_shift|letter_morse_code_reg [15])))
+
+	.dataa(\u_shift|letter_morse_code_reg [11]),
+	.datab(\u_shift|letter_morse_code_reg [14]),
+	.datac(\u_shift|letter_morse_code_reg [10]),
+	.datad(\u_shift|letter_morse_code_reg [15]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~3 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N2
+cycloneii_lcell_comb \u_decoder|WideOr10~1 (
+// Equation(s):
+// \u_decoder|WideOr10~1_combout  = (\letter_code_i~combout [4] & (\letter_code_i~combout [2] $ (((!\letter_code_i~combout [1] & !\letter_code_i~combout [0]))))) # (!\letter_code_i~combout [4] & (\letter_code_i~combout [1] $ ((\letter_code_i~combout [0]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr10~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr10~1 .lut_mask = 16'hE166;
+defparam \u_decoder|WideOr10~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N28
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~31 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~31_combout  = (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [3] & (\u_decoder|WideOr10~0_combout )) # (!\letter_code_i~combout [3] & ((\u_decoder|WideOr10~1_combout )))))
+
+	.dataa(\u_decoder|WideOr10~0_combout ),
+	.datab(\u_decoder|WideOr10~1_combout ),
+	.datac(\u_fsm|current_state.IDLE~regout ),
+	.datad(\letter_code_i~combout [3]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~31_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~31 .lut_mask = 16'h0A0C;
+defparam \u_shift|letter_morse_code_reg~31 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N30
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~48 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~48_combout  = (\u_shift|letter_morse_code_reg~31_combout ) # ((\u_fsm|current_state.IDLE~regout  & (\u_shift|letter_morse_code_reg [20])) # (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [5]))))
+
+	.dataa(\u_shift|letter_morse_code_reg [20]),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\u_shift|letter_morse_code_reg~31_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~48_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~48 .lut_mask = 16'hFAFC;
+defparam \u_shift|letter_morse_code_reg~48 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y34_N31
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[22] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~48_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [22]));
+
+// Location: LCCOMB_X28_Y34_N24
+cycloneii_lcell_comb \u_decoder|WideOr14~0 (
+// Equation(s):
+// \u_decoder|WideOr14~0_combout  = (\u_decoder|WideOr20~0_combout  & (\letter_code_i~combout [3] & !\letter_code_i~combout [5]))
+
+	.dataa(\u_decoder|WideOr20~0_combout ),
+	.datab(vcc),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [5]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr14~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr14~0 .lut_mask = 16'h00A0;
+defparam \u_decoder|WideOr14~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N20
+cycloneii_lcell_comb \u_decoder|WideOr14~2 (
+// Equation(s):
+// \u_decoder|WideOr14~2_combout  = (\u_decoder|WideOr14~0_combout ) # ((!\u_decoder|WideOr14~1_combout  & (!\letter_code_i~combout [5] & \letter_code_i~combout [4])))
+
+	.dataa(\u_decoder|WideOr14~1_combout ),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\u_decoder|WideOr14~0_combout ),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr14~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr14~2 .lut_mask = 16'hF1F0;
+defparam \u_decoder|WideOr14~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N4
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[17]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[17]~feeder_combout  = \u_decoder|WideOr14~2_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr14~2_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[17]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[17]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[17]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N5
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[17] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[17]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [15]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [17]));
+
+// Location: LCCOMB_X31_Y34_N26
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~49 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~49_combout  = (\u_shift|letter_morse_code_reg~32_combout ) # ((\u_fsm|current_state.IDLE~regout  & ((\u_shift|letter_morse_code_reg [17]))) # (!\u_fsm|current_state.IDLE~regout  & (\letter_code_i~combout [5])))
+
+	.dataa(\u_shift|letter_morse_code_reg~32_combout ),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\u_shift|letter_morse_code_reg [17]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~49_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~49 .lut_mask = 16'hFAEE;
+defparam \u_shift|letter_morse_code_reg~49 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N27
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[19] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~49_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [19]));
+
+// Location: LCCOMB_X27_Y35_N18
+cycloneii_lcell_comb \u_decoder|WideOr13~1 (
+// Equation(s):
+// \u_decoder|WideOr13~1_combout  = (\letter_code_i~combout [2] & (\letter_code_i~combout [1] & (\letter_code_i~combout [4] & \letter_code_i~combout [0]))) # (!\letter_code_i~combout [2] & (!\letter_code_i~combout [0] & (\letter_code_i~combout [1] $ 
+// (\letter_code_i~combout [4]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [4]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr13~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr13~1 .lut_mask = 16'h8012;
+defparam \u_decoder|WideOr13~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N4
+cycloneii_lcell_comb \u_decoder|WideOr15~0 (
+// Equation(s):
+// \u_decoder|WideOr15~0_combout  = (\letter_code_i~combout [1] & (\letter_code_i~combout [2] $ (((\letter_code_i~combout [4] & !\letter_code_i~combout [0]))))) # (!\letter_code_i~combout [1] & ((\letter_code_i~combout [4]) # ((!\letter_code_i~combout [2] & 
+// \letter_code_i~combout [0]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [4]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr15~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr15~0 .lut_mask = 16'hD978;
+defparam \u_decoder|WideOr15~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y35_N6
+cycloneii_lcell_comb \u_decoder|WideOr15~1 (
+// Equation(s):
+// \u_decoder|WideOr15~1_combout  = (!\letter_code_i~combout [5] & ((\letter_code_i~combout [3] & ((\u_decoder|WideOr15~0_combout ))) # (!\letter_code_i~combout [3] & (\u_decoder|WideOr13~1_combout ))))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr13~1_combout ),
+	.datac(\u_decoder|WideOr15~0_combout ),
+	.datad(\letter_code_i~combout [3]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr15~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr15~1 .lut_mask = 16'h5044;
+defparam \u_decoder|WideOr15~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N30
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[16]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[16]~feeder_combout  = \u_decoder|WideOr15~1_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr15~1_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[16]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[16]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[16]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N31
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[16] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[16]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [14]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [16]));
+
+// Location: LCCOMB_X31_Y34_N28
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~50 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~50_combout  = (\u_shift|letter_morse_code_reg~32_combout ) # ((\u_fsm|current_state.IDLE~regout  & ((\u_shift|letter_morse_code_reg [16]))) # (!\u_fsm|current_state.IDLE~regout  & (\letter_code_i~combout [5])))
+
+	.dataa(\u_shift|letter_morse_code_reg~32_combout ),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\u_shift|letter_morse_code_reg [16]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~50_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~50 .lut_mask = 16'hFAEE;
+defparam \u_shift|letter_morse_code_reg~50 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N29
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[18] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~50_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [18]));
+
+// Location: LCCOMB_X30_Y34_N20
+cycloneii_lcell_comb \u_shift|Equal0~2 (
+// Equation(s):
+// \u_shift|Equal0~2_combout  = (!\u_shift|letter_morse_code_reg [23] & (!\u_shift|letter_morse_code_reg [22] & (!\u_shift|letter_morse_code_reg [19] & !\u_shift|letter_morse_code_reg [18])))
+
+	.dataa(\u_shift|letter_morse_code_reg [23]),
+	.datab(\u_shift|letter_morse_code_reg [22]),
+	.datac(\u_shift|letter_morse_code_reg [19]),
+	.datad(\u_shift|letter_morse_code_reg [18]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~2 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N28
+cycloneii_lcell_comb \u_decoder|WideOr5~0 (
+// Equation(s):
+// \u_decoder|WideOr5~0_combout  = (\letter_code_i~combout [0] & (!\letter_code_i~combout [1] & (!\letter_code_i~combout [3] & !\letter_code_i~combout [4]))) # (!\letter_code_i~combout [0] & (\letter_code_i~combout [4] $ (((\letter_code_i~combout [1]) # 
+// (\letter_code_i~combout [3])))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr5~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr5~0 .lut_mask = 16'h0136;
+defparam \u_decoder|WideOr5~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N26
+cycloneii_lcell_comb \u_decoder|WideOr5~1 (
+// Equation(s):
+// \u_decoder|WideOr5~1_combout  = (\letter_code_i~combout [4] & ((\letter_code_i~combout [0] & ((\letter_code_i~combout [3]))) # (!\letter_code_i~combout [0] & (!\letter_code_i~combout [1] & !\letter_code_i~combout [3]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr5~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr5~1 .lut_mask = 16'hC100;
+defparam \u_decoder|WideOr5~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y35_N16
+cycloneii_lcell_comb \u_decoder|WideOr5~2 (
+// Equation(s):
+// \u_decoder|WideOr5~2_combout  = (\letter_code_i~combout [5]) # ((\letter_code_i~combout [2] & (\u_decoder|WideOr5~0_combout )) # (!\letter_code_i~combout [2] & ((\u_decoder|WideOr5~1_combout ))))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr5~0_combout ),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\u_decoder|WideOr5~1_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr5~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr5~2 .lut_mask = 16'hEFEA;
+defparam \u_decoder|WideOr5~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N8
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[29]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[29]~feeder_combout  = \u_decoder|WideOr5~2_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr5~2_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[29]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[29]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[29]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N22
+cycloneii_lcell_comb \u_decoder|WideOr8~0 (
+// Equation(s):
+// \u_decoder|WideOr8~0_combout  = (\letter_code_i~combout [0] & (!\letter_code_i~combout [4] & (\letter_code_i~combout [1] $ (!\letter_code_i~combout [2])))) # (!\letter_code_i~combout [0] & ((\letter_code_i~combout [1] & (!\letter_code_i~combout [2])) # 
+// (!\letter_code_i~combout [1] & ((\letter_code_i~combout [4])))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [0]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr8~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr8~0 .lut_mask = 16'h1386;
+defparam \u_decoder|WideOr8~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N10
+cycloneii_lcell_comb \u_decoder|WideOr8~2 (
+// Equation(s):
+// \u_decoder|WideOr8~2_combout  = (!\letter_code_i~combout [5] & ((\letter_code_i~combout [3] & ((\u_decoder|WideOr8~0_combout ))) # (!\letter_code_i~combout [3] & (\u_decoder|WideOr8~1_combout ))))
+
+	.dataa(\u_decoder|WideOr8~1_combout ),
+	.datab(\u_decoder|WideOr8~0_combout ),
+	.datac(\letter_code_i~combout [5]),
+	.datad(\letter_code_i~combout [3]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr8~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr8~2 .lut_mask = 16'h0C0A;
+defparam \u_decoder|WideOr8~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N0
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[25]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[25]~feeder_combout  = \u_decoder|WideOr8~2_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr8~2_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[25]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[25]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[25]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N26
+cycloneii_lcell_comb \u_decoder|WideOr11~3 (
+// Equation(s):
+// \u_decoder|WideOr11~3_combout  = (\letter_code_i~combout [1] & (\letter_code_i~combout [3] & \u_decoder|WideOr11~0_combout ))
+
+	.dataa(vcc),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\u_decoder|WideOr11~0_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~3 .lut_mask = 16'hC000;
+defparam \u_decoder|WideOr11~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N12
+cycloneii_lcell_comb \u_decoder|WideOr11~4 (
+// Equation(s):
+// \u_decoder|WideOr11~4_combout  = (\letter_code_i~combout [0] & ((\letter_code_i~combout [2] & (\letter_code_i~combout [3] $ (\letter_code_i~combout [1]))) # (!\letter_code_i~combout [2] & (\letter_code_i~combout [3] & \letter_code_i~combout [1]))))
+
+	.dataa(\letter_code_i~combout [0]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [1]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~4 .lut_mask = 16'h2880;
+defparam \u_decoder|WideOr11~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N14
+cycloneii_lcell_comb \u_decoder|WideOr11~5 (
+// Equation(s):
+// \u_decoder|WideOr11~5_combout  = (\letter_code_i~combout [5]) # (\u_decoder|WideOr11~4_combout )
+
+	.dataa(vcc),
+	.datab(\letter_code_i~combout [5]),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr11~4_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~5 .lut_mask = 16'hFFCC;
+defparam \u_decoder|WideOr11~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N22
+cycloneii_lcell_comb \u_decoder|WideOr11~2 (
+// Equation(s):
+// \u_decoder|WideOr11~2_combout  = (!\letter_code_i~combout [4] & (\letter_code_i~combout [5] & ((\letter_code_i~combout [0]) # (!\u_decoder|WideOr11~1_combout ))))
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\letter_code_i~combout [0]),
+	.datad(\u_decoder|WideOr11~1_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~2 .lut_mask = 16'h4044;
+defparam \u_decoder|WideOr11~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N24
+cycloneii_lcell_comb \u_decoder|WideOr11~6 (
+// Equation(s):
+// \u_decoder|WideOr11~6_combout  = (\u_decoder|WideOr11~3_combout ) # ((\u_decoder|WideOr11~2_combout ) # ((\letter_code_i~combout [4] & \u_decoder|WideOr11~5_combout )))
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\u_decoder|WideOr11~3_combout ),
+	.datac(\u_decoder|WideOr11~5_combout ),
+	.datad(\u_decoder|WideOr11~2_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr11~6_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr11~6 .lut_mask = 16'hFFEC;
+defparam \u_decoder|WideOr11~6 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N0
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[21]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[21]~feeder_combout  = \u_decoder|WideOr11~6_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr11~6_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[21]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[21]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[21]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N1
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[21] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[21]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [19]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [21]));
+
+// Location: LCCOMB_X31_Y34_N16
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~47 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~47_combout  = (\u_shift|letter_morse_code_reg~31_combout ) # ((\u_fsm|current_state.IDLE~regout  & ((\u_shift|letter_morse_code_reg [21]))) # (!\u_fsm|current_state.IDLE~regout  & (\letter_code_i~combout [5])))
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(\letter_code_i~combout [5]),
+	.datac(\u_shift|letter_morse_code_reg~31_combout ),
+	.datad(\u_shift|letter_morse_code_reg [21]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~47_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~47 .lut_mask = 16'hFEF4;
+defparam \u_shift|letter_morse_code_reg~47 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X31_Y34_N17
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[23] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~47_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [23]));
+
+// Location: LCFF_X30_Y34_N1
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[25] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[25]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [23]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [25]));
+
+// Location: LCCOMB_X28_Y34_N0
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~27 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~27_combout  = (\u_fsm|current_state.IDLE~regout  & ((\u_shift|letter_morse_code_reg [25]))) # (!\u_fsm|current_state.IDLE~regout  & (\letter_code_i~combout [4]))
+
+	.dataa(vcc),
+	.datab(\letter_code_i~combout [4]),
+	.datac(\u_shift|letter_morse_code_reg [25]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~27_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~27 .lut_mask = 16'hF0CC;
+defparam \u_shift|letter_morse_code_reg~27 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N24
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~28 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~28_combout  = (\u_shift|letter_morse_code_reg~25_combout ) # ((\u_shift|letter_morse_code_reg~27_combout  & ((\u_shift|letter_morse_code_reg~26_combout ) # (\u_fsm|current_state.IDLE~regout ))))
+
+	.dataa(\u_shift|letter_morse_code_reg~26_combout ),
+	.datab(\u_fsm|current_state.IDLE~regout ),
+	.datac(\u_shift|letter_morse_code_reg~27_combout ),
+	.datad(\u_shift|letter_morse_code_reg~25_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~28_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~28 .lut_mask = 16'hFFE0;
+defparam \u_shift|letter_morse_code_reg~28 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N25
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[27] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~28_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [27]));
+
+// Location: LCFF_X30_Y34_N9
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[29] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[29]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [27]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [29]));
+
+// Location: LCCOMB_X29_Y34_N4
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~45 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~45_combout  = (\u_shift|letter_morse_code_reg~24_combout ) # ((\u_fsm|current_state.IDLE~regout  & ((\u_shift|letter_morse_code_reg [29]))) # (!\u_fsm|current_state.IDLE~regout  & (\letter_code_i~combout [5])))
+
+	.dataa(\u_shift|letter_morse_code_reg~24_combout ),
+	.datab(\u_fsm|current_state.IDLE~regout ),
+	.datac(\letter_code_i~combout [5]),
+	.datad(\u_shift|letter_morse_code_reg [29]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~45_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~45 .lut_mask = 16'hFEBA;
+defparam \u_shift|letter_morse_code_reg~45 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N5
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[31] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~45_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [31]));
+
+// Location: LCCOMB_X29_Y34_N16
+cycloneii_lcell_comb \u_shift|Equal0~1 (
+// Equation(s):
+// \u_shift|Equal0~1_combout  = (!\u_shift|letter_morse_code_reg [27] & (!\u_shift|letter_morse_code_reg [26] & (!\u_shift|letter_morse_code_reg [31] & !\u_shift|letter_morse_code_reg [30])))
+
+	.dataa(\u_shift|letter_morse_code_reg [27]),
+	.datab(\u_shift|letter_morse_code_reg [26]),
+	.datac(\u_shift|letter_morse_code_reg [31]),
+	.datad(\u_shift|letter_morse_code_reg [30]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~1 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N24
+cycloneii_lcell_comb \u_shift|Equal0~4 (
+// Equation(s):
+// \u_shift|Equal0~4_combout  = (\u_shift|Equal0~0_combout  & (\u_shift|Equal0~3_combout  & (\u_shift|Equal0~2_combout  & \u_shift|Equal0~1_combout )))
+
+	.dataa(\u_shift|Equal0~0_combout ),
+	.datab(\u_shift|Equal0~3_combout ),
+	.datac(\u_shift|Equal0~2_combout ),
+	.datad(\u_shift|Equal0~1_combout ),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~4 .lut_mask = 16'h8000;
+defparam \u_shift|Equal0~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N24
+cycloneii_lcell_comb \u_shift|Equal0~9 (
+// Equation(s):
+// \u_shift|Equal0~9_combout  = (!\u_shift|letter_morse_code_reg [20] & (!\u_shift|letter_morse_code_reg [21] & (!\u_shift|letter_morse_code_reg [17] & !\u_shift|letter_morse_code_reg [16])))
+
+	.dataa(\u_shift|letter_morse_code_reg [20]),
+	.datab(\u_shift|letter_morse_code_reg [21]),
+	.datac(\u_shift|letter_morse_code_reg [17]),
+	.datad(\u_shift|letter_morse_code_reg [16]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~9_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~9 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~9 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N26
+cycloneii_lcell_comb \u_decoder|WideOr22~0 (
+// Equation(s):
+// \u_decoder|WideOr22~0_combout  = (\letter_code_i~combout [3]) # ((\letter_code_i~combout [2]) # ((\letter_code_i~combout [1] & \letter_code_i~combout [0])))
+
+	.dataa(\letter_code_i~combout [3]),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [0]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr22~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr22~0 .lut_mask = 16'hFEFA;
+defparam \u_decoder|WideOr22~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N18
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~52 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~52_combout  = (\letter_code_i~combout [5] & (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [4]) # (\u_decoder|WideOr22~0_combout ))))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\letter_code_i~combout [4]),
+	.datac(\u_decoder|WideOr22~0_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~52_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~52 .lut_mask = 16'h00A8;
+defparam \u_shift|letter_morse_code_reg~52 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N30
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~42 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~42_combout  = (\u_shift|letter_morse_code_reg [3] & \u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(\u_shift|letter_morse_code_reg [3]),
+	.datac(vcc),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~42_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~42 .lut_mask = 16'hCC00;
+defparam \u_shift|letter_morse_code_reg~42 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N22
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~44 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~44_combout  = (\u_shift|letter_morse_code_reg~52_combout ) # ((\u_shift|letter_morse_code_reg~42_combout  & ((!\u_counter|Equal0~1_combout ) # (!\u_fsm|current_state.LETTER_ON~regout ))))
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(\u_counter|Equal0~1_combout ),
+	.datac(\u_shift|letter_morse_code_reg~52_combout ),
+	.datad(\u_shift|letter_morse_code_reg~42_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~44_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~44 .lut_mask = 16'hF7F0;
+defparam \u_shift|letter_morse_code_reg~44 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N23
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[3] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~44_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [3]));
+
+// Location: LCCOMB_X31_Y34_N14
+cycloneii_lcell_comb \u_shift|Equal0~6 (
+// Equation(s):
+// \u_shift|Equal0~6_combout  = (!\u_shift|letter_morse_code_reg [5] & (!\u_shift|letter_morse_code_reg [7] & (!\u_shift|letter_morse_code_reg [6] & !\u_shift|letter_morse_code_reg [3])))
+
+	.dataa(\u_shift|letter_morse_code_reg [5]),
+	.datab(\u_shift|letter_morse_code_reg [7]),
+	.datac(\u_shift|letter_morse_code_reg [6]),
+	.datad(\u_shift|letter_morse_code_reg [3]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~6_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~6 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~6 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N4
+cycloneii_lcell_comb \u_decoder|WideOr9~0 (
+// Equation(s):
+// \u_decoder|WideOr9~0_combout  = (\letter_code_i~combout [3] & (!\letter_code_i~combout [4] & (\letter_code_i~combout [1] $ (!\letter_code_i~combout [2])))) # (!\letter_code_i~combout [3] & (\letter_code_i~combout [1] $ (((\letter_code_i~combout [4])))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr9~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr9~0 .lut_mask = 16'h11A6;
+defparam \u_decoder|WideOr9~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N26
+cycloneii_lcell_comb \u_decoder|WideOr9~1 (
+// Equation(s):
+// \u_decoder|WideOr9~1_combout  = (\letter_code_i~combout [2] & ((\letter_code_i~combout [3] & (!\letter_code_i~combout [1])) # (!\letter_code_i~combout [3] & ((\letter_code_i~combout [4]))))) # (!\letter_code_i~combout [2] & ((\letter_code_i~combout [4] & 
+// ((\letter_code_i~combout [3]))) # (!\letter_code_i~combout [4] & (\letter_code_i~combout [1]))))
+
+	.dataa(\letter_code_i~combout [1]),
+	.datab(\letter_code_i~combout [3]),
+	.datac(\letter_code_i~combout [2]),
+	.datad(\letter_code_i~combout [4]),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr9~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr9~1 .lut_mask = 16'h7C4A;
+defparam \u_decoder|WideOr9~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X27_Y34_N16
+cycloneii_lcell_comb \u_decoder|WideOr9~2 (
+// Equation(s):
+// \u_decoder|WideOr9~2_combout  = (!\letter_code_i~combout [5] & ((\letter_code_i~combout [0] & (\u_decoder|WideOr9~0_combout )) # (!\letter_code_i~combout [0] & ((\u_decoder|WideOr9~1_combout )))))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_decoder|WideOr9~0_combout ),
+	.datac(\letter_code_i~combout [0]),
+	.datad(\u_decoder|WideOr9~1_combout ),
+	.cin(gnd),
+	.combout(\u_decoder|WideOr9~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|WideOr9~2 .lut_mask = 16'h4540;
+defparam \u_decoder|WideOr9~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y34_N12
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[24]~feeder (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[24]~feeder_combout  = \u_decoder|WideOr9~2_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\u_decoder|WideOr9~2_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[24]~feeder_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[24]~feeder .lut_mask = 16'hFF00;
+defparam \u_shift|letter_morse_code_reg[24]~feeder .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X28_Y34_N13
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[24] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[24]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [22]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [24]));
+
+// Location: LCCOMB_X30_Y34_N28
+cycloneii_lcell_comb \u_shift|Equal0~8 (
+// Equation(s):
+// \u_shift|Equal0~8_combout  = (!\u_shift|letter_morse_code_reg [28] & (!\u_shift|letter_morse_code_reg [25] & (!\u_shift|letter_morse_code_reg [29] & !\u_shift|letter_morse_code_reg [24])))
+
+	.dataa(\u_shift|letter_morse_code_reg [28]),
+	.datab(\u_shift|letter_morse_code_reg [25]),
+	.datac(\u_shift|letter_morse_code_reg [29]),
+	.datad(\u_shift|letter_morse_code_reg [24]),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~8_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~8 .lut_mask = 16'h0001;
+defparam \u_shift|Equal0~8 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N22
+cycloneii_lcell_comb \u_shift|Equal0~10 (
+// Equation(s):
+// \u_shift|Equal0~10_combout  = (\u_shift|Equal0~7_combout  & (\u_shift|Equal0~9_combout  & (\u_shift|Equal0~6_combout  & \u_shift|Equal0~8_combout )))
+
+	.dataa(\u_shift|Equal0~7_combout ),
+	.datab(\u_shift|Equal0~9_combout ),
+	.datac(\u_shift|Equal0~6_combout ),
+	.datad(\u_shift|Equal0~8_combout ),
+	.cin(gnd),
+	.combout(\u_shift|Equal0~10_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|Equal0~10 .lut_mask = 16'h8000;
+defparam \u_shift|Equal0~10 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N12
+cycloneii_lcell_comb \u_shift|always0~0 (
+// Equation(s):
+// \u_shift|always0~0_combout  = ((\u_shift|Equal0~5_combout  & (\u_shift|Equal0~4_combout  & \u_shift|Equal0~10_combout ))) # (!\u_fsm|current_state.LETTER_ON~regout )
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(\u_shift|Equal0~5_combout ),
+	.datac(\u_shift|Equal0~4_combout ),
+	.datad(\u_shift|Equal0~10_combout ),
+	.cin(gnd),
+	.combout(\u_shift|always0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|always0~0 .lut_mask = 16'hD555;
+defparam \u_shift|always0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y34_N18
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg[39]~17 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg[39]~17_combout  = ((\u_counter|Equal0~1_combout  & !\u_shift|always0~0_combout )) # (!\u_fsm|current_state.IDLE~regout )
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(vcc),
+	.datac(\u_counter|Equal0~1_combout ),
+	.datad(\u_shift|always0~0_combout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg[39]~17 .lut_mask = 16'h55F5;
+defparam \u_shift|letter_morse_code_reg[39]~17 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N29
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[26] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~30_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [26]));
+
+// Location: LCFF_X30_Y34_N7
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[28] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[28]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [26]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [28]));
+
+// Location: LCCOMB_X28_Y35_N4
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~23 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~23_combout  = (\letter_code_i~combout [4] & (!\letter_code_i~combout [2] & (!\letter_code_i~combout [3] & \letter_code_i~combout [1]))) # (!\letter_code_i~combout [4] & (!\letter_code_i~combout [1] & (\letter_code_i~combout 
+// [2] $ (\letter_code_i~combout [3]))))
+
+	.dataa(\letter_code_i~combout [4]),
+	.datab(\letter_code_i~combout [2]),
+	.datac(\letter_code_i~combout [3]),
+	.datad(\letter_code_i~combout [1]),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~23_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~23 .lut_mask = 16'h0214;
+defparam \u_shift|letter_morse_code_reg~23 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X28_Y35_N6
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~24 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~24_combout  = (!\u_fsm|current_state.IDLE~regout  & ((\letter_code_i~combout [0] $ (\letter_code_i~combout [1])) # (!\u_shift|letter_morse_code_reg~23_combout )))
+
+	.dataa(\letter_code_i~combout [0]),
+	.datab(\letter_code_i~combout [1]),
+	.datac(\u_shift|letter_morse_code_reg~23_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~24_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~24 .lut_mask = 16'h006F;
+defparam \u_shift|letter_morse_code_reg~24 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X29_Y34_N22
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~46 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~46_combout  = (\u_shift|letter_morse_code_reg~24_combout ) # ((\u_fsm|current_state.IDLE~regout  & ((\u_shift|letter_morse_code_reg [28]))) # (!\u_fsm|current_state.IDLE~regout  & (\letter_code_i~combout [5])))
+
+	.dataa(\letter_code_i~combout [5]),
+	.datab(\u_shift|letter_morse_code_reg [28]),
+	.datac(\u_shift|letter_morse_code_reg~24_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~46_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~46 .lut_mask = 16'hFCFA;
+defparam \u_shift|letter_morse_code_reg~46 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N23
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[30] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~46_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [30]));
+
+// Location: LCFF_X29_Y34_N13
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[32] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[32]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [30]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [32]));
+
+// Location: LCCOMB_X29_Y34_N26
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~21 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~21_combout  = (\u_shift|letter_morse_code_reg~19_combout ) # ((\u_shift|letter_morse_code_reg [32] & \u_fsm|current_state.IDLE~regout ))
+
+	.dataa(vcc),
+	.datab(\u_shift|letter_morse_code_reg [32]),
+	.datac(\u_shift|letter_morse_code_reg~19_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~21_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~21 .lut_mask = 16'hFCF0;
+defparam \u_shift|letter_morse_code_reg~21 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N27
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[34] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~21_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [34]));
+
+// Location: LCFF_X29_Y34_N1
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[36] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[36]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [34]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [36]));
+
+// Location: LCCOMB_X29_Y34_N2
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~18 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~18_combout  = (\u_shift|letter_morse_code_reg [36]) # (!\u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(\u_shift|letter_morse_code_reg [36]),
+	.datac(vcc),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~18_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~18 .lut_mask = 16'hCCFF;
+defparam \u_shift|letter_morse_code_reg~18 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N3
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[38] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~18_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [38]));
+
+// Location: LCCOMB_X30_Y35_N26
+cycloneii_lcell_comb \u_fsm|current_state~12 (
+// Equation(s):
+// \u_fsm|current_state~12_combout  = (\u_fsm|current_state.LETTER_ON~regout  & (!\u_shift|letter_morse_code_reg [39] & !\u_shift|letter_morse_code_reg [38]))
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(\u_shift|letter_morse_code_reg [39]),
+	.datac(\u_shift|letter_morse_code_reg [38]),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_fsm|current_state~12_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|current_state~12 .lut_mask = 16'h0202;
+defparam \u_fsm|current_state~12 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: PIN_A14,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \word_space_i~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\word_space_i~combout ),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(word_space_i));
+// synopsys translate_off
+defparam \word_space_i~I .input_async_reset = "none";
+defparam \word_space_i~I .input_power_up = "low";
+defparam \word_space_i~I .input_register_mode = "none";
+defparam \word_space_i~I .input_sync_reset = "none";
+defparam \word_space_i~I .oe_async_reset = "none";
+defparam \word_space_i~I .oe_power_up = "low";
+defparam \word_space_i~I .oe_register_mode = "none";
+defparam \word_space_i~I .oe_sync_reset = "none";
+defparam \word_space_i~I .operation_mode = "input";
+defparam \word_space_i~I .output_async_reset = "none";
+defparam \word_space_i~I .output_power_up = "low";
+defparam \word_space_i~I .output_register_mode = "none";
+defparam \word_space_i~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N0
+cycloneii_lcell_comb \u_decoder|space_morse_code_o[14]~0 (
+// Equation(s):
+// \u_decoder|space_morse_code_o[14]~0_combout  = (!\letter_space_i~combout  & !\word_space_i~combout )
+
+	.dataa(\letter_space_i~combout ),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\word_space_i~combout ),
+	.cin(gnd),
+	.combout(\u_decoder|space_morse_code_o[14]~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_decoder|space_morse_code_o[14]~0 .lut_mask = 16'h0055;
+defparam \u_decoder|space_morse_code_o[14]~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: PIN_D13,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+cycloneii_io \letter_space_i~I (
+	.datain(gnd),
+	.oe(gnd),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(\letter_space_i~combout ),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(letter_space_i));
+// synopsys translate_off
+defparam \letter_space_i~I .input_async_reset = "none";
+defparam \letter_space_i~I .input_power_up = "low";
+defparam \letter_space_i~I .input_register_mode = "none";
+defparam \letter_space_i~I .input_sync_reset = "none";
+defparam \letter_space_i~I .oe_async_reset = "none";
+defparam \letter_space_i~I .oe_power_up = "low";
+defparam \letter_space_i~I .oe_register_mode = "none";
+defparam \letter_space_i~I .oe_sync_reset = "none";
+defparam \letter_space_i~I .operation_mode = "input";
+defparam \letter_space_i~I .output_async_reset = "none";
+defparam \letter_space_i~I .output_power_up = "low";
+defparam \letter_space_i~I .output_register_mode = "none";
+defparam \letter_space_i~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: LCCOMB_X32_Y34_N26
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~2 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~2_combout  = (!\u_fsm|current_state.IDLE~regout  & (!\letter_space_i~combout  & \word_space_i~combout ))
+
+	.dataa(vcc),
+	.datab(\u_fsm|current_state.IDLE~regout ),
+	.datac(\letter_space_i~combout ),
+	.datad(\word_space_i~combout ),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~2 .lut_mask = 16'h0300;
+defparam \u_shift|space_morse_code_reg~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y34_N18
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~0 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~0_combout  = ((!\u_shift|Equal1~2_combout  & (\u_counter|Equal0~1_combout  & \u_shift|always0~0_combout ))) # (!\u_fsm|current_state.IDLE~regout )
+
+	.dataa(\u_shift|Equal1~2_combout ),
+	.datab(\u_fsm|current_state.IDLE~regout ),
+	.datac(\u_counter|Equal0~1_combout ),
+	.datad(\u_shift|always0~0_combout ),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~0 .lut_mask = 16'h7333;
+defparam \u_shift|space_morse_code_reg~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N27
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[0] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|space_morse_code_reg~2_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [0]));
+
+// Location: LCCOMB_X32_Y34_N16
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~7 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~7_combout  = (\u_shift|space_morse_code_reg [0] & \u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(\u_shift|space_morse_code_reg [0]),
+	.datac(vcc),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~7_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~7 .lut_mask = 16'hCC00;
+defparam \u_shift|space_morse_code_reg~7 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N17
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[2] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|space_morse_code_reg~7_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [2]));
+
+// Location: LCCOMB_X32_Y34_N20
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~6 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~6_combout  = (\u_shift|space_morse_code_reg [2] & \u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\u_shift|space_morse_code_reg [2]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~6_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~6 .lut_mask = 16'hF000;
+defparam \u_shift|space_morse_code_reg~6 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N21
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[4] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|space_morse_code_reg~6_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [4]));
+
+// Location: LCCOMB_X32_Y34_N10
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~5 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~5_combout  = (\u_shift|space_morse_code_reg [4] & \u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\u_shift|space_morse_code_reg [4]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~5 .lut_mask = 16'hF000;
+defparam \u_shift|space_morse_code_reg~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N11
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[6] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|space_morse_code_reg~5_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [6]));
+
+// Location: LCCOMB_X32_Y34_N14
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~4 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~4_combout  = (\u_fsm|current_state.IDLE~regout  & ((\u_shift|space_morse_code_reg [6]))) # (!\u_fsm|current_state.IDLE~regout  & (\letter_space_i~combout ))
+
+	.dataa(vcc),
+	.datab(\u_fsm|current_state.IDLE~regout ),
+	.datac(\letter_space_i~combout ),
+	.datad(\u_shift|space_morse_code_reg [6]),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~4 .lut_mask = 16'hFC30;
+defparam \u_shift|space_morse_code_reg~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N15
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[8] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|space_morse_code_reg~4_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [8]));
+
+// Location: LCCOMB_X32_Y34_N28
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~3 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~3_combout  = (\u_shift|space_morse_code_reg [8] & \u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\u_shift|space_morse_code_reg [8]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~3 .lut_mask = 16'hF000;
+defparam \u_shift|space_morse_code_reg~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N29
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[10] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|space_morse_code_reg~3_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [10]));
+
+// Location: LCCOMB_X32_Y34_N24
+cycloneii_lcell_comb \u_shift|space_morse_code_reg~1 (
+// Equation(s):
+// \u_shift|space_morse_code_reg~1_combout  = (\u_shift|space_morse_code_reg [10] & \u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(\u_shift|space_morse_code_reg [10]),
+	.datac(vcc),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|space_morse_code_reg~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|space_morse_code_reg~1 .lut_mask = 16'hCC00;
+defparam \u_shift|space_morse_code_reg~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X32_Y34_N25
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[12] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|space_morse_code_reg~1_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [12]));
+
+// Location: LCFF_X32_Y34_N1
+cycloneii_lcell_ff \u_shift|space_morse_code_reg[14] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_decoder|space_morse_code_o[14]~0_combout ),
+	.sdata(\u_shift|space_morse_code_reg [12]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|space_morse_code_reg~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|space_morse_code_reg [14]));
+
+// Location: LCCOMB_X30_Y35_N2
+cycloneii_lcell_comb \u_fsm|current_state~13 (
+// Equation(s):
+// \u_fsm|current_state~13_combout  = (\u_fsm|current_state~12_combout ) # ((!\u_fsm|current_state.LETTER_ON~regout  & (\u_fsm|current_state.LETTER_OFF~regout  & !\u_shift|space_morse_code_reg [14])))
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(\u_fsm|current_state~12_combout ),
+	.datac(\u_fsm|current_state.LETTER_OFF~regout ),
+	.datad(\u_shift|space_morse_code_reg [14]),
+	.cin(gnd),
+	.combout(\u_fsm|current_state~13_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|current_state~13 .lut_mask = 16'hCCDC;
+defparam \u_fsm|current_state~13 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N28
+cycloneii_lcell_comb \start~0 (
+// Equation(s):
+// \start~0_combout  = (\start_i~combout  & !\start_i_1d~regout )
+
+	.dataa(vcc),
+	.datab(\start_i~combout ),
+	.datac(\start_i_1d~regout ),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\start~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \start~0 .lut_mask = 16'h0C0C;
+defparam \start~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X31_Y35_N30
+cycloneii_lcell_comb \u_fsm|always0~0 (
+// Equation(s):
+// \u_fsm|always0~0_combout  = (\start~0_combout ) # ((!\u_counter|count_reg [2] & (\u_counter|Equal0~0_combout  & !\u_counter|count_reg [1])))
+
+	.dataa(\u_counter|count_reg [2]),
+	.datab(\u_counter|Equal0~0_combout ),
+	.datac(\u_counter|count_reg [1]),
+	.datad(\start~0_combout ),
+	.cin(gnd),
+	.combout(\u_fsm|always0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|always0~0 .lut_mask = 16'hFF04;
+defparam \u_fsm|always0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y35_N3
+cycloneii_lcell_ff \u_fsm|current_state.LETTER_OFF (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_fsm|current_state~13_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|always0~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_fsm|current_state.LETTER_OFF~regout ));
+
+// Location: LCCOMB_X30_Y35_N4
+cycloneii_lcell_comb \u_fsm|Equal1~0 (
+// Equation(s):
+// \u_fsm|Equal1~0_combout  = (\u_fsm|current_state.LETTER_ON~regout  & (!\u_shift|letter_morse_code_reg [39] & (\u_shift|letter_morse_code_reg [38]))) # (!\u_fsm|current_state.LETTER_ON~regout  & (((\u_shift|space_morse_code_reg [14]))))
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(\u_shift|letter_morse_code_reg [39]),
+	.datac(\u_shift|letter_morse_code_reg [38]),
+	.datad(\u_shift|space_morse_code_reg [14]),
+	.cin(gnd),
+	.combout(\u_fsm|Equal1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|Equal1~0 .lut_mask = 16'h7520;
+defparam \u_fsm|Equal1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y35_N18
+cycloneii_lcell_comb \u_fsm|always1~0 (
+// Equation(s):
+// \u_fsm|always1~0_combout  = (\u_fsm|current_state.LETTER_ON~regout  & (!\u_shift|letter_morse_code_reg [39] & (!\u_shift|letter_morse_code_reg [38]))) # (!\u_fsm|current_state.LETTER_ON~regout  & (((!\u_shift|space_morse_code_reg [14]))))
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(\u_shift|letter_morse_code_reg [39]),
+	.datac(\u_shift|letter_morse_code_reg [38]),
+	.datad(\u_shift|space_morse_code_reg [14]),
+	.cin(gnd),
+	.combout(\u_fsm|always1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|always1~0 .lut_mask = 16'h0257;
+defparam \u_fsm|always1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y35_N8
+cycloneii_lcell_comb \u_fsm|Selector0~0 (
+// Equation(s):
+// \u_fsm|Selector0~0_combout  = (\u_fsm|current_state.LETTER_ON~regout  & (!\u_shift|letter_morse_code_reg [39] & (\u_shift|letter_morse_code_reg [38] & \u_shift|space_morse_code_reg [14])))
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(\u_shift|letter_morse_code_reg [39]),
+	.datac(\u_shift|letter_morse_code_reg [38]),
+	.datad(\u_shift|space_morse_code_reg [14]),
+	.cin(gnd),
+	.combout(\u_fsm|Selector0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|Selector0~0 .lut_mask = 16'h2000;
+defparam \u_fsm|Selector0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y35_N30
+cycloneii_lcell_comb \u_fsm|Selector0~1 (
+// Equation(s):
+// \u_fsm|Selector0~1_combout  = (\u_fsm|Selector0~0_combout ) # ((!\u_fsm|current_state.IDLE~regout  & ((!\start~0_combout ) # (!\u_fsm|always1~0_combout ))))
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(\u_fsm|always1~0_combout ),
+	.datac(\u_fsm|Selector0~0_combout ),
+	.datad(\start~0_combout ),
+	.cin(gnd),
+	.combout(\u_fsm|Selector0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|Selector0~1 .lut_mask = 16'hF1F5;
+defparam \u_fsm|Selector0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y35_N10
+cycloneii_lcell_comb \u_fsm|Selector0~2 (
+// Equation(s):
+// \u_fsm|Selector0~2_combout  = (!\u_fsm|Selector0~1_combout  & (((!\u_fsm|current_state.SPACE_OFF~regout  & !\u_fsm|current_state.LETTER_OFF~regout )) # (!\u_fsm|Equal1~0_combout )))
+
+	.dataa(\u_fsm|current_state.SPACE_OFF~regout ),
+	.datab(\u_fsm|current_state.LETTER_OFF~regout ),
+	.datac(\u_fsm|Equal1~0_combout ),
+	.datad(\u_fsm|Selector0~1_combout ),
+	.cin(gnd),
+	.combout(\u_fsm|Selector0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|Selector0~2 .lut_mask = 16'h001F;
+defparam \u_fsm|Selector0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y35_N11
+cycloneii_lcell_ff \u_fsm|current_state.IDLE (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_fsm|Selector0~2_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|always0~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_fsm|current_state.IDLE~regout ));
+
+// Location: LCCOMB_X29_Y34_N20
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~20 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~20_combout  = (\u_shift|letter_morse_code_reg~19_combout ) # ((\u_shift|letter_morse_code_reg [33] & \u_fsm|current_state.IDLE~regout ))
+
+	.dataa(\u_shift|letter_morse_code_reg [33]),
+	.datab(vcc),
+	.datac(\u_shift|letter_morse_code_reg~19_combout ),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~20_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~20 .lut_mask = 16'hFAF0;
+defparam \u_shift|letter_morse_code_reg~20 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N21
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[35] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~20_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [35]));
+
+// Location: LCFF_X29_Y34_N9
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[37] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg[37]~feeder_combout ),
+	.sdata(\u_shift|letter_morse_code_reg [35]),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(\u_fsm|current_state.IDLE~regout ),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [37]));
+
+// Location: LCCOMB_X29_Y34_N10
+cycloneii_lcell_comb \u_shift|letter_morse_code_reg~16 (
+// Equation(s):
+// \u_shift|letter_morse_code_reg~16_combout  = (\u_shift|letter_morse_code_reg [37]) # (!\u_fsm|current_state.IDLE~regout )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\u_shift|letter_morse_code_reg [37]),
+	.datad(\u_fsm|current_state.IDLE~regout ),
+	.cin(gnd),
+	.combout(\u_shift|letter_morse_code_reg~16_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_shift|letter_morse_code_reg~16 .lut_mask = 16'hF0FF;
+defparam \u_shift|letter_morse_code_reg~16 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X29_Y34_N11
+cycloneii_lcell_ff \u_shift|letter_morse_code_reg[39] (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_shift|letter_morse_code_reg~16_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_shift|letter_morse_code_reg[39]~17_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_shift|letter_morse_code_reg [39]));
+
+// Location: LCCOMB_X30_Y35_N0
+cycloneii_lcell_comb \u_fsm|Selector1~0 (
+// Equation(s):
+// \u_fsm|Selector1~0_combout  = (\u_fsm|current_state.LETTER_ON~regout  & \u_shift|letter_morse_code_reg [39])
+
+	.dataa(\u_fsm|current_state.LETTER_ON~regout ),
+	.datab(vcc),
+	.datac(\u_shift|letter_morse_code_reg [39]),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\u_fsm|Selector1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|Selector1~0 .lut_mask = 16'hA0A0;
+defparam \u_fsm|Selector1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X30_Y35_N16
+cycloneii_lcell_comb \u_fsm|Selector1~1 (
+// Equation(s):
+// \u_fsm|Selector1~1_combout  = (\u_fsm|Selector1~0_combout ) # ((!\u_fsm|current_state.IDLE~regout  & (\u_fsm|always1~0_combout  & \start~0_combout )))
+
+	.dataa(\u_fsm|current_state.IDLE~regout ),
+	.datab(\u_fsm|Selector1~0_combout ),
+	.datac(\u_fsm|always1~0_combout ),
+	.datad(\start~0_combout ),
+	.cin(gnd),
+	.combout(\u_fsm|Selector1~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \u_fsm|Selector1~1 .lut_mask = 16'hDCCC;
+defparam \u_fsm|Selector1~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCFF_X30_Y35_N17
+cycloneii_lcell_ff \u_fsm|current_state.LETTER_ON (
+	.clk(\clk~clkctrl_outclk ),
+	.datain(\u_fsm|Selector1~1_combout ),
+	.sdata(gnd),
+	.aclr(!\rst_n~clkctrl_outclk ),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\u_fsm|always0~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.regout(\u_fsm|current_state.LETTER_ON~regout ));
+
+// Location: PIN_C12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 24mA
+cycloneii_io \morse_o~I (
+	.datain(\u_fsm|current_state.LETTER_ON~regout ),
+	.oe(vcc),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(morse_o));
+// synopsys translate_off
+defparam \morse_o~I .input_async_reset = "none";
+defparam \morse_o~I .input_power_up = "low";
+defparam \morse_o~I .input_register_mode = "none";
+defparam \morse_o~I .input_sync_reset = "none";
+defparam \morse_o~I .oe_async_reset = "none";
+defparam \morse_o~I .oe_power_up = "low";
+defparam \morse_o~I .oe_register_mode = "none";
+defparam \morse_o~I .oe_sync_reset = "none";
+defparam \morse_o~I .operation_mode = "output";
+defparam \morse_o~I .output_async_reset = "none";
+defparam \morse_o~I .output_power_up = "low";
+defparam \morse_o~I .output_register_mode = "none";
+defparam \morse_o~I .output_sync_reset = "none";
+// synopsys translate_on
+
+// Location: PIN_J10,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 24mA
+cycloneii_io \busy_o~I (
+	.datain(\u_fsm|current_state.IDLE~regout ),
+	.oe(vcc),
+	.outclk(gnd),
+	.outclkena(vcc),
+	.inclk(gnd),
+	.inclkena(vcc),
+	.areset(gnd),
+	.sreset(gnd),
+	.differentialin(gnd),
+	.linkin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.combout(),
+	.regout(),
+	.differentialout(),
+	.linkout(),
+	.padio(busy_o));
+// synopsys translate_off
+defparam \busy_o~I .input_async_reset = "none";
+defparam \busy_o~I .input_power_up = "low";
+defparam \busy_o~I .input_register_mode = "none";
+defparam \busy_o~I .input_sync_reset = "none";
+defparam \busy_o~I .oe_async_reset = "none";
+defparam \busy_o~I .oe_power_up = "low";
+defparam \busy_o~I .oe_register_mode = "none";
+defparam \busy_o~I .oe_sync_reset = "none";
+defparam \busy_o~I .operation_mode = "output";
+defparam \busy_o~I .output_async_reset = "none";
+defparam \busy_o~I .output_power_up = "low";
+defparam \busy_o~I .output_register_mode = "none";
+defparam \busy_o~I .output_sync_reset = "none";
+// synopsys translate_on
+
+endmodule
